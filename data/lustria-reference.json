@@ -1,0 +1,118 @@
+{
+  "game": "Warhammer Fantasy",
+  "source": "Lustria, strony 194–200",
+  "tables": [
+    {
+      "id": "lustria-ref-1",
+      "type": "reference",
+      "title": "Ścieżka rozwoju: Tłumaczka",
+      "description": "Schemat rozwoju Tłumaczki (Lustria, s. 194).",
+      "entries": [
+        {
+          "rank": "Brąz 4",
+          "name": "Translatorka",
+          "description": "Umiejętności: Badania Naukowe, Broń Biała (Podstawowa), Charyzma, Język (Dowolny), Percepcja, Plotkowanie, Przekupstwo, Sekretne Znaki (Dowolne), Targowanie, Unik\nTalenty: Czytanie/Pisanie, Czytanie z Ruchu Warg, Poliglota, Szybkie Czytanie\nWyposażenie: rozmówki, szkło powiększające"
+        },
+        {
+          "rank": "Srebro 1",
+          "name": "Tłumaczka",
+          "description": "Umiejętności: Język (Dowolny), Mocna Głowa, Nawigacja, Opanowanie, Oswajanie, Wycena\nTalenty: Etykieta (Dowolna), Łapówkarz, Pomocny, Żyłka Handlowa\nWyposażenie: amulet, talia kart, ubranie w miejscowym stylu"
+        },
+        {
+          "rank": "Srebro 3",
+          "name": "Poliglotka",
+          "description": "Umiejętności: Język (Dowolny), Sztuka (Dowolna), Sztuka Przetrwania, Zastraszanie\nTalenty: Gadanina, Mól Książkowy, Naśladowca, Wyczulony Zmysł (Słuch)\nWyposażenie: książka kryptograficzna"
+        },
+        {
+          "rank": "Srebro 5",
+          "name": "Polimatka",
+          "description": "Umiejętności: Język (Dowolny), Wiedza (Dowolna)\nTalenty: Numizmatyka, Porywająca Gorliwość, Słuch Absolutny, Wieża Pamięci\nWyposażenie: imponująca prywatna biblioteka"
+        }
+      ]
+    },
+    {
+      "id": "lustria-ref-2",
+      "type": "reference",
+      "title": "Ścieżka rozwoju: Wyrocznia",
+      "description": "Schemat rozwoju Wyroczni (Lustria, s. 196).",
+      "entries": [
+        {
+          "rank": "Brąz 2",
+          "name": "Wizjonerka",
+          "description": "Umiejętności: Broń Zasięgowa (Miotana), Intuicja, Jeździectwo (Dowolne), Nawigacja, Oswajanie, Percepcja, Sekretne Znaki (Jaszczuroludzi), Sztuka Przetrwania, Tropienie, Unik\nTalenty: Percepcja Magiczna, Rozpoznanie Artefaktu, Szósty Zmysł, Zimna Krew\nWyposażenie: kostur"
+        },
+        {
+          "rank": "Brąz 5",
+          "name": "Wyrocznia",
+          "description": "Umiejętności: Broń Biała (Drzewcowa), Opanowanie, Opieka nad Zwierzętami, Tresura, Wycena, Zastraszanie\nTalenty: Strzał Przebijający, Urodzony w Siodle, Wyczucie Kierunku, Wykrywanie Magii\nWyposażenie: maska Pradawnych, oszczep, różdżka wieszczby"
+        },
+        {
+          "rank": "Srebro 2",
+          "name": "Kapłanka Pradawnych",
+          "description": "Umiejętności: Dowodzenie, Język (Magiczny), Leczenie, Wiedza (Magia)\nTalenty: Czytanie/Pisanie, Magia Prosta, Magia Tajemna (Zwierząt albo Niebios), Szczęście\nWyposażenie: kolekcja piór i amuletów"
+        },
+        {
+          "rank": "Srebro 5",
+          "name": "Mówczyni Prawdy",
+          "description": "Umiejętności: Splatanie Magii (Azyr) albo Splatanie Magii (Ghur), Wiedza (Pradawni)\nTalenty: Czysta Dusza, Mag Bitewny, Precyzyjne Inkantowanie, Zmysł Magii\nWyposażenie: odzyskany magiczny przedmiot"
+        }
+      ]
+    },
+    {
+      "id": "lustria-ref-3",
+      "type": "reference",
+      "title": "Ścieżka rozwoju: Mistrz Przetrwania",
+      "description": "Schemat rozwoju Mistrza Przetrwania (Lustria, s. 198).",
+      "entries": [
+        {
+          "rank": "Brąz 1",
+          "name": "Ocaleniec",
+          "description": "Umiejętności: Broń Biała (Podstawowa), Intuicja, Leczenie, Odporność, Opanowanie, Percepcja, Pływanie, Skradanie (Wieś), Sztuka Przetrwania, Unik\nTalenty: Szósty Zmysł, Twardziel, Wstrzemięźliwy, Wytrwały\nWyposażenie: Broń Ręczna"
+        },
+        {
+          "rank": "Brąz 4",
+          "name": "Mistrz Przetrwania",
+          "description": "Umiejętności: Broń Zasięgowa (Dowolna), Mocna Głowa, Nawigacja, Wiedza (Lokalna), Zastawianie Pułapek, Zastraszanie\nTalenty: Nieubłagany, Odporność (Dowolna), Pierwsza Pomoc, Żelazna Szczęka\nWyposażenie: bukłak z wodą, lina, proca z amunicją, śpiwór, wytrzymałe buty"
+        },
+        {
+          "rank": "Brąz 5",
+          "name": "Zaklinacz Dziczy",
+          "description": "Umiejętności: Atletyka, Oswajanie, Sekretne Znaki (Łowców), Tropienie\nTalenty: Groźny, Oko Łowcy, Traper, Wyczucie Kierunku\nWyposażenie: pułapki na zwierzęta, repertuar ptasich nawoływań"
+        },
+        {
+          "rank": "Srebro 3",
+          "name": "Nauczyciel Przetrwania",
+          "description": "Umiejętności: Dowodzenie, Opieka nad Zwierzętami\nTalenty: Dobrze Przygotowany, Cios Mierzony, Wyczulony Zmysł (Słuch), Żelazna Wola\nWyposażenie: bandaż, dodatkowa porcja racji żywnościowych, mapa, zestaw odtrutek"
+        }
+      ]
+    },
+    {
+      "id": "lustria-ref-4",
+      "type": "reference",
+      "title": "Ścieżka rozwoju: Pionier",
+      "description": "Schemat rozwoju Pioniera (Lustria, s. 200).",
+      "entries": [
+        {
+          "rank": "Brąz 3",
+          "name": "Włóczykij",
+          "description": "Umiejętności: Broń Biała (Podstawowa), Nawigacja, Odporność, Opanowanie, Percepcja, Pływanie, Sztuka Przetrwania, Wioślarstwo, Wspinaczka, Żeglarstwo (Dowolne)\nTalenty: Bardzo Szybki, Doświadczony Wędrowiec (Dowolny), Wyczucie Kierunku, Wytrwały\nWyposażenie: bukłak z wodą, garnek, kij podróżny, maczeta, wytrzymałe buty"
+        },
+        {
+          "rank": "Srebro 1",
+          "name": "Pionier",
+          "description": "Umiejętności: Atletyka, Broń Zasięgowa (Prochowa), Jeździectwo (Koń), Plotkowanie, Skradanie (Wieś), Rzemiosło (Kartograf)\nTalenty: Sprężynka, Włóczykij, Wyborny Wspinacz, Wyczulony Zmysł (Wzrok)\nWyposażenie: kreda, luneta, mapa, pistolet i amunicja na 10 strzałów"
+        },
+        {
+          "rank": "Srebro 2",
+          "name": "Nadawacz Tempa",
+          "description": "Umiejętności: Badania Naukowe, Powożenie, Przekupstwo, Unik\nTalenty: Chodu!, Obieżyświat, Szybkobiegacz, Twardziel\nWyposażenie: kotwiczka, narzędzia Nawigatora, śpiwór"
+        },
+        {
+          "rank": "Złoto 1",
+          "name": "Przywódca Ekspedycji",
+          "description": "Umiejętności: Dowodzenie, Wycena\nTalenty: Czytanie/Pisanie, Etykieta (Żołnierze), Inspirujący, Żyłka Handlowa\nWyposażenie: kompania odkrywców, koń wierzchowy z siodłem i uprzężą, laseczka, namiot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
-const EXTRA_TABLE_FILES = { warhammer: ['data/lustria.json'] };
+const EXTRA_TABLE_FILES = { warhammer: ['data/lustria.json', 'data/lustria-reference.json'] };
 const state = { game: 'warhammer', tables: [], lastResults: [] };
 let gameLoadId = 0;
 const $ = (selector) => document.querySelector(selector);
@@ -25,7 +25,7 @@ async function loadGame(game) {
   state.tables = dataSets.flatMap(data => data.tables);
   $('#crumb-game').textContent = gameData.game.toLocaleUpperCase('pl-PL');
   tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
-  $('#data-count').textContent = `${state.tables.length} ${state.tables.length === 1 ? 'TABELA' : 'TABELE'}`;
+  $('#data-count').textContent = `${state.tables.length} ${tableCountLabel(state.tables.length)}`;
   updateTableDescription();
   updateCountLimit();
 }
@@ -34,12 +34,19 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
 
+function tableCountLabel(count) {
+  if (count === 1) return 'TABELA';
+  const lastTwo = count % 100;
+  const last = count % 10;
+  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'TABELE' : 'TABEL';
+}
+
 function selectedTable() { return state.tables[Number(tableSelect.value)]; }
 function updateTableDescription() {
   const table = selectedTable();
   if (!table) return;
-  $('#table-description').textContent = `${table.description} · ${table.entries.length} wyników`;
   const isReference = table.type === 'reference';
+  $('#table-description').textContent = `${table.description} · ${table.entries.length} ${isReference ? 'poziomy' : 'wyników'}`;
   $('.picker-controls').hidden = isReference;
   drawButton.disabled = isReference;
   $('.select-die').textContent = isReference ? 'INFO' : 'D100';
@@ -58,13 +65,28 @@ function rollRange(entry) {
   return match ? [Number(match[1]), Number(match[2] ?? match[1])] : null;
 }
 
+function rollWeights(entries) {
+  const ranges = entries.map(rollRange);
+  const min = Math.min(...ranges.map(range => range[0]));
+  const max = Math.max(...ranges.map(range => range[1]));
+  const coverage = Array(max - min + 1).fill(0);
+  ranges.forEach(([first, last]) => {
+    for (let roll = first; roll <= last; roll++) coverage[roll - min]++;
+  });
+  return ranges.map(([first, last]) => {
+    let weight = 0;
+    for (let roll = first; roll <= last; roll++) weight += 1 / coverage[roll - min];
+    return weight;
+  });
+}
+
 function pickEntry(entries, weighted) {
   if (!weighted) return entries[Math.floor(Math.random() * entries.length)];
-  const ranges = entries.map(rollRange);
-  const total = ranges.reduce((sum, range) => sum + range[1] - range[0] + 1, 0);
+  const weights = rollWeights(entries);
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
   let ticket = Math.floor(Math.random() * total);
   for (let index = 0; index < entries.length; index++) {
-    ticket -= ranges[index][1] - ranges[index][0] + 1;
+    ticket -= weights[index];
     if (ticket < 0) return entries[index];
   }
   return entries.at(-1);
@@ -100,7 +122,7 @@ function showTablePreview() {
   if (!table) return;
   const isReference = table.type === 'reference';
   $('#table-dialog-title').textContent = table.title;
-  $('#table-dialog-description').textContent = `${table.description} · ${table.entries.length} wyników`;
+  $('#table-dialog-description').textContent = `${table.description} · ${table.entries.length} ${isReference ? 'poziomy' : 'wyników'}`;
   $('#preview-roll-heading').textContent = isReference ? 'Poziom' : 'Rzut';
   $('#table-preview-body').innerHTML = table.entries.map((entry, index) => {
     const firstCell = isReference ? entry.rank : rollLabel(entry, table, index);

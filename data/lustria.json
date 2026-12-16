@@ -6,7 +6,7 @@
     {
       "id": "lustria-1",
       "title": "Lustria: Ludzie ze Starego Świata",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). Zakres oznacza wyniki rzutu k100.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [
@@ -330,7 +330,7 @@
     {
       "id": "lustria-2",
       "title": "Lustria: Norsmeni",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). W zasadach Morza Szponów Przewoźnika zastąp Nabrzeżnym Zbieraczem, Pilotkę Rzeczną odpowiednikiem z Klasy Marynarzy, a Żeglarza Wilkiem Morskim.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [
@@ -509,7 +509,7 @@
     {
       "id": "lustria-3",
       "title": "Lustria: Krasnoludy",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). Zakres oznacza wyniki rzutu k100.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [
@@ -758,7 +758,7 @@
     {
       "id": "lustria-4",
       "title": "Lustria: Niziołki",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). Zakres oznacza wyniki rzutu k100.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [
@@ -1007,7 +1007,7 @@
     {
       "id": "lustria-5",
       "title": "Lustria: Wysokie elfy",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). Zakres oznacza wyniki rzutu k100. Uwaga: zakres Żeglarza (65–69) pokrywa się tu z zakresem Przemytniczki (65–79); losowanie wybiera jedną z tych profesji.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [
@@ -1211,7 +1211,7 @@
     {
       "id": "lustria-6",
       "title": "Lustria: Leśne elfy",
-      "description": "Profesje dostępne dla tej kultury. Zakres w kolumnie Rzut oznacza wynik k100.",
+      "description": "Profesje dla tej kultury (Lustria, s. 192–193). Zakres oznacza wyniki rzutu k100.",
       "minRoll": 1,
       "maxRoll": 100,
       "entries": [

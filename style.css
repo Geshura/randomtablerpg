@@ -40,6 +40,7 @@ button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-vi
 .picker,.results{box-shadow:0 3px 12px #29372508}
 .results{margin-top:16px}
 .page-footer{margin-top:24px}
+.picker-controls[hidden]{display:none!important}
 .preview-table-button{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 0;border:0;background:transparent;color:#456333;font:600 12px var(--sans);cursor:pointer}
 .preview-table-button:hover{text-decoration:underline}
 .preview-table-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
