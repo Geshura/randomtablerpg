@@ -1,0 +1,107 @@
+const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
+const state = { game: 'warhammer', tables: [], lastResults: [] };
+const $ = (selector) => document.querySelector(selector);
+const tableSelect = $('#table-select');
+const countInput = $('#draw-count');
+const drawButton = $('#draw-button');
+
+async function loadGame(game) {
+  state.game = game;
+  state.lastResults = [];
+  renderResults();
+  document.querySelectorAll('.game-link').forEach(button => button.classList.toggle('active', button.dataset.game === game));
+  const gameData = await fetch(TABLE_FILES[game]).then(response => {
+    if (!response.ok) throw new Error('Nie udało się odczytać pliku z tabelami.');
+    return response.json();
+  });
+  state.tables = gameData.tables;
+  $('#crumb-game').textContent = gameData.game.toLocaleUpperCase('pl-PL');
+  tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
+  $('#data-count').textContent = `${state.tables.length} ${state.tables.length === 1 ? 'TABELA' : 'TABELE'}`;
+  updateTableDescription();
+  updateCountLimit();
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+}
+
+function selectedTable() { return state.tables[Number(tableSelect.value)]; }
+function updateTableDescription() {
+  const table = selectedTable();
+  if (!table) return;
+  $('#table-description').textContent = `${table.description} · ${table.entries.length} wyników`;
+  updateCountLimit();
+}
+function updateCountLimit() {
+  const table = selectedTable();
+  if (!table) return;
+  const limit = $('#unique-draw').checked ? table.entries.length : 10;
+  countInput.max = Math.min(10, limit);
+  if (Number(countInput.value) > Number(countInput.max)) countInput.value = countInput.max;
+}
+
+function drawEntries(entries, count, unique) {
+  if (unique) {
+    const pool = [...entries];
+    const result = [];
+    for (let i = 0; i < Math.min(count, pool.length); i++) result.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return result;
+  }
+  return Array.from({ length: count }, () => entries[Math.floor(Math.random() * entries.length)]);
+}
+
+function rollLabel(entry, table) {
+  if (entry.roll) return entry.roll;
+  const min = Number(table.minRoll ?? 1), max = Number(table.maxRoll ?? table.entries.length);
+  return String(Math.floor(Math.random() * (max - min + 1)) + min).padStart(max >= 100 ? 2 : 1, '0');
+}
+
+function draw() {
+  const table = selectedTable();
+  if (!table?.entries?.length) return;
+  const unique = $('#unique-draw').checked;
+  const count = Math.max(1, Math.min(10, Number(countInput.value) || 1, unique ? table.entries.length : 10));
+  countInput.value = count;
+  state.lastResults = drawEntries(table.entries, count, unique).map(entry => ({ entry, roll: rollLabel(entry, table) }));
+  renderResults();
+}
+
+function renderResults() {
+  const list = $('#result-list');
+  list.innerHTML = '';
+  const empty = state.lastResults.length === 0;
+  $('#empty-state').hidden = !empty;
+  $('#clear-button').disabled = empty;
+  $('#results-subtitle').textContent = empty ? 'Tutaj pojawi się Twój los.' : `Wylosowano ${state.lastResults.length} ${state.lastResults.length === 1 ? 'wynik' : 'wyniki'} · ${selectedTable()?.title ?? ''}`;
+  state.lastResults.forEach(({ entry, roll }, index) => {
+    const card = document.createElement('article');
+    card.className = 'result-card';
+    card.innerHTML = `<span class="result-roll">${escapeHtml(roll)}</span><div><div class="result-title">${escapeHtml(entry.name)}</div><div class="result-meta">${escapeHtml(entry.description || selectedTable().title)}</div></div><span class="result-index">#${String(index + 1).padStart(2, '0')}</span>`;
+    list.append(card);
+  });
+}
+
+function showToast(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+document.querySelectorAll('.game-link').forEach(button => button.addEventListener('click', () => loadGame(button.dataset.game).catch(() => showToast('Nie udało się wczytać zestawu tabel. Uruchom stronę przez lokalny serwer.'))));
+tableSelect.addEventListener('change', () => { updateTableDescription(); state.lastResults = []; renderResults(); });
+drawButton.addEventListener('click', draw);
+$('#minus-count').addEventListener('click', () => { countInput.value = Math.max(1, Number(countInput.value) - 1); });
+$('#plus-count').addEventListener('click', () => { countInput.value = Math.min(Number(countInput.max), Number(countInput.value) + 1); });
+countInput.addEventListener('change', () => { countInput.value = Math.max(1, Math.min(Number(countInput.max), Number(countInput.value) || 1)); });
+$('#unique-draw').addEventListener('change', updateCountLimit);
+$('#clear-button').addEventListener('click', () => { state.lastResults = []; renderResults(); });
+$('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
+$('#source-button').addEventListener('click', () => showToast('Dane tabel pochodzą z plików JSON w folderze data/.'));
+loadGame('warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
