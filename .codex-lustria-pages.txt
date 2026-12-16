@@ -1,0 +1,115 @@
+X
+LUSTRIA
+192
+KLASY I PROFESJE W LUSTRII
+Klasa Profesja
+Ludzie ze 
+Starego 
+Świata¹
+Norsmeni² Krasnoludy Niziołki Wysokie elfy Leśne elfy
+UCZENI Aptekarka 01 – 01 01 01-02 –
+Inżynier 02 – 02-04 02 – –
+Tłumaczka 03-04 01 05-06 03-04 03-05 01-02
+Mniszka 05 02 – – – –
+Medyczka 06 – 07 05-06 06-07 –
+Kapłan 07-11 – – – – –
+Uczony 12-13 03-04 08-09 07-08 08-11 03
+Czarodziej 14 – – – 12-15 04-07
+MIESZCZANIE Agitator 15 05-06 10-11 09-10 – –
+Rzemieślniczka 16-17 07-09 12-17 11-15 16-18 08-11
+Żebrak 18-19 10-11 18 16-19 – –
+Śledczy 20 – 19-20 20-21 19 –
+Kupiec 21-22 12-13 21-25 22-25 20-24 –
+Szczurołap 23-24 14 26 26-28 – –
+Mieszczka 25 – 27-28 29-30 25-26 –
+Strażnik 26 – 29-30 31-32 27 –
+DWORZANIE Doradca 27 15-16 31-32 33 28-29 12-14
+Artystka 28 17 33 34-35 30 15-17
+Zwadźca 29 – 34 – 31 –
+Poseł 30 – 35-36 36 32-33 18-23
+Szlachcic 31 18 37 – 34-36 24-28
+Służąca 32-34 19-24 38 37-42 – –
+Szpieg 35 – 39 43 37-38 29-31
+Namiestnik 36 – 40 44 39 –
+POSPÓLSTWO Zarządca 37 – 41 45 – –
+Guślarz 38 – – – – –
+Zielarka 39 25-27 – 46-48 40-41 32-37
+Łowczyni 40-41 28-31 42-43 49-50 42-44 38-46
+Górnik 42 – 44-48 51 – –
+Wyrocznia 43 32 – – 45-46 47-51
+Zwiadowca 44 33-35 49 52 47-52 52-62
+Chłopka 45-48 36-40 50-53 53-56 – –
+taBeLa KLas i prOfesji dLa Lustrii
+Gracze losowo wybierający Klasę i Profesję Bohatera w przy-
+godzie osadzonej w Lustrii mogą skorzystać z poniższej tabe-
+li zamiast tych ze stron 30-31 WFRP. Tabele te uwzględniają 
+nowe Profesje opisane w tym rozdziale oraz odzwierciedla-
+ją fakt, że zapotrzebowanie na niektóre z nich jest w Lustrii 
+znacznie większe lub mniejsze niż w Starym Świecie.
+Warto zauważyć, że tabele zakładają, iż Bohaterowie prze-
+bywają w Lustrii już od jakiegoś czasu i zdążyli się do niej 
+przystosować. MG może jednak uznać, że w kampaniach, 
+w których Bohaterowie dopiero co przybyli lub nie są przy-
+gotowani na wyzwania Lustrii, bardziej odpowiednie będą 
+standardowe Klasy i Profesje.
+Krystian Tycz (Order #54097888)
+X
+KAMPANIE W LUSTRII
+193
+KLASY I PROFESJE W LUSTRII
+Klasa Profesja
+Ludzie ze 
+Starego 
+Świata¹
+Norsmeni² Krasnoludy Niziołki Wysokie elfy Leśne elfy
+WĘDROWCY Łowczyni Nagród 49 – 54-56 57 53-54 63-64
+Kuglarka 50-51 41-42 57-58 58-60 55-57 65-68
+Biczownik 52-53 – – – – –
+Posłaniec 54 43 59-60 61-62 58 69-70
+Domokrążca 55 44 61 63 – –
+Mistrz Przetrwania 56-57 45-47 62-65 64-65 59-60 71-74
+Pionier 58-59 48-51 66-67 66-68 61-63 75-78
+Łowca Czarownic 60 – – – – –
+WODNIACY³ Przewoźnik 61 52-53⁴ 68 69 64 –
+Pilotka Rzeczna 62 54-56⁵ 69 70 – –
+Strażnik Rzeczny 63-64 – – 71 – –
+Flisak 65-66 – 70-71 72-73 – –
+Żeglarz 67-70 57-64⁶ 72-74 74-76 65-69 –
+Przemytniczka 71 – 75 77-79 65-79 –
+Doker 72-73 – 76 80-82 80 –
+Pirat Rzeczny 74 65-69 77 – – 79
+ŁOTRY Rajfur 75-76 – – 83-84 81-82 –
+Szarlatan 77 70 – 85 83-85 –
+Paser 78 – 78-80 86 – –
+Hiena Cmentarna 79-81 – – 87-89 – –
+Banita 82-84 71-73 81-82 90 86-88 80-85
+Rekietierka 85 – 83 91 – –
+Złodziej 86-87 74-77 84 92-95 – –
+Czarownica 88 78-82 – – – –
+WOJOWNICY Kawalerzysta 89-90 83-85 – – 89-91 86-89
+Ochroniarz 91 – 85-86 96 92-93 90-91
+Rycerz 92 – – – 94 92-93
+Gladiator 93-94 86-89 87-89 97 95-96 94-95
+Oprych 95 90-92 90-92 – 97 –
+Żołnierz 96-99 93-100 93-95 98-100 98-100 96-100
+Zabójca – – 96-100 – – –
+Kapłan Bitewny 100 – – – – –
+¹ Różnice kulturowe między nacjami mają w Lustrii mniejsze 
+znaczenie niż w Starym Świecie. Każdy człowiek, który nie 
+jest Norsmenem, korzysta z tej kolumny do losowania Profesji. 
+Wszystkie kultury, które mają opcję lub obowiązek zmiany jed-
+nej Profesji na inną, zachowują te zasady również w Lustrii (na 
+przykład tileańscy Żołnierze mogą zostać Pikinierami, zgodnie 
+z zasadami z Pod bronią, strona 48).
+² Dzięki wytrwałości Skeggi, Norsmenom udało się lepiej za-
+chować kulturę swojej ojczyzny w Lustrii. Zasady tworzenia 
+norsmeńskich Bohaterów można znaleźć w Morzu Szponów.
+³ Graczom mającym dostęp do Morza Szponów zaleca się za-
+stąpienie tej części tabeli Klasą Marynarzy.
+⁴ Norsmeńscy Przewoźnicy zawsze powinni być zastępowani Pro-
+fesją Nabrzeżnego Zbieracza z Morza Szponów.
+⁵ Profesja Pilotka Rzeczna powinna być zawsze zastąpiona jej 
+odpowiednikiem z Klasy Marynarzy z Morza Szponów. 
+⁶ Norsmeńscy żeglarze powinni być zawsze zastąpieni Profesją 
+Wilk Morski z Morza Szponów.
+Krystian Tycz (Order #54097888)
