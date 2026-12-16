@@ -1,5 +1,3 @@
-const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
-const EXTRA_TABLE_FILES = { warhammer: ['data/lustria.json', 'data/lustria-reference.json'] };
 const params = new URLSearchParams(location.search);
 const game = params.get('game');
 const tableIndex = Number(params.get('table'));
@@ -11,20 +9,16 @@ function rollLabel(entry, table, index) {
   const first = min + Math.floor(index * (max - min + 1) / table.entries.length);
   const last = min + Math.floor((index + 1) * (max - min + 1) / table.entries.length) - 1;
   const pad = max >= 100 ? 2 : 1;
-  return first === last ? String(first).padStart(pad, '0') : String(first).padStart(pad, '0') + '?' + String(last).padStart(pad, '0');
+  return first === last ? String(first).padStart(pad, '0') : String(first).padStart(pad, '0') + '\u2013' + String(last).padStart(pad, '0');
 }
 async function renderPreview() {
   const back = document.querySelector('#preview-back');
   back.href = gamePage;
-  if (!Object.hasOwn(TABLE_FILES, game) || !Number.isInteger(tableIndex) || tableIndex < 0) throw new Error('invalid table');
-  const files = [TABLE_FILES[game], ...(EXTRA_TABLE_FILES[game] ?? [])];
-  const sets = await Promise.all(files.map(async file => {
-    const response = await fetch(file);
-    if (!response.ok) throw new Error('load failed');
-    return response.json();
-  }));
-  const tables = sets.flatMap(set => set.tables);
-  const table = tables[tableIndex];
+  if (!['warhammer', 'cthulhu'].includes(game) || !Number.isInteger(tableIndex) || tableIndex < 0) throw new Error('invalid table');
+  const response = await fetch('api/tables?game=' + encodeURIComponent(game));
+  if (!response.ok) throw new Error('database lookup failed');
+  const gameData = await response.json();
+  const table = gameData.tables[tableIndex];
   if (!table) throw new Error('table not found');
   const reference = table.type === 'reference';
   const matrix = table.type === 'matrix';

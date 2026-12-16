@@ -1,46 +1,23 @@
 # Kość i Los — warsztat tabel RPG
 
-Lekka aplikacja przeglądarkowa do losowania wyników z tabel. Interfejs i mechanika są w `index.html`, `style.css` i `app.js`; zestawy tabel są osobnymi plikami JSON w `data/`.
+Aplikacja do losowania i przeglądania tabel dla Warhammera Fantasy 4. edycji oraz Zewu Cthulhu 7. edycji. Dane tabel są przechowywane w bazie SQLite: `data/rpg.sqlite3`.
 
-Interfejs dopasowuje się do telefonu i komputera. Po opublikowaniu przez HTTPS można też zainstalować aplikację z menu przeglądarki; zapisane pliki i tabele działają również offline.
+## Uruchomienie lokalne
 
-## Uruchomienie
-
-Aplikację należy otworzyć przez lokalny serwer HTTP, ponieważ przeglądarka blokuje pobieranie plików JSON z dysku. W katalogu projektu można uruchomić na przykład:
+Wymagany jest Python 3.10 lub nowszy. Dodatkowe pakiety nie są potrzebne.
 
 ```sh
-python -m http.server 8000
+python server.py
 ```
 
-Następnie otworzyć `http://localhost:8000`.
+Otwórz <http://127.0.0.1:8000>. Serwer udostępnia strony i pobiera dane bezpośrednio z SQLite przez endpoint `/api/tables`. Odpowiedź API jest przesyłana jako JSON, ale pliki JSON ani XML nie służą jako magazyn danych.
 
-## Publikacja na GitHub Pages
+## Baza danych
 
-Workflow w `.github/workflows/pages.yml` publikuje stronę automatycznie po każdym pushu do gałęzi `main` lub `master`. Utwórz publiczne repozytorium na GitHubie, wypchnij do niego pliki projektu, a w ustawieniach repozytorium otwórz **Settings → Pages** i jako źródło wybierz **GitHub Actions**. Po zakończeniu workflow adres strony pojawi się w sekcji Pages i przy uruchomieniu workflow. Darmowy plan GitHub udostępnia Pages dla publicznych repozytoriów.
+Plik `data/rpg.sqlite3` jest jedynym trwałym źródłem tabel. Zawiera tabele `games`, `rpg_tables`, `table_columns`, `entries`, `entry_cells` i `table_notes`. Można go otworzyć dowolnym narzędziem obsługującym SQLite.
 
-Adres tej aplikacji: <https://geshura.github.io/randomtablerpg/>.
+Aby dodać lub zmienić tabele, edytuj bazę SQLite. Serwer odczytuje jej zawartość przy każdym ?ądaniu API.
 
-## Dodawanie tabel
+## Hosting
 
-W pliku zestawu gry dodaj obiekt do tablicy `tables`. Każda tabela ma unikalne `id`, nazwę, krótki opis i listę wyników. Pole `roll` jest opcjonalne: przy jego braku aplikacja wyświetli wylosowany numer na podstawie indeksu tabeli.
-
-```json
-{
-  "id": "pogoda",
-  "title": "Pogoda",
-  "description": "Warunki na trakcie",
-  "entries": [
-    { "name": "Gęsta mgła", "description": "Widoczność jest bardzo ograniczona." },
-    { "name": "Ulewa", "description": "Droga szybko zamienia się w błoto." }
-  ]
-}
-```
-
-Nowy zestaw gry podłącz w `TABLE_FILES` w `app.js`, a jego przycisk dodaj do menu gry w `index.html`.
-
-## Zawartość
-
-- Warhammer Fantasy Roleplay, 4. edycja: startowa tabela profesji oraz przykładowa tabela zaczepek ulicznych.
-- Zew Cthulhu, 7. edycja: startowa tabela zawodów.
-
-To autorski, skrócony zestaw inspiracji, a nie pełny przedruk tabel z podręczników.
+GitHub Pages obsługuje wyłącznie pliki statyczne i nie uruchomi serwera SQLite. Do publikacji aplikacji potrzebny jest hosting, na którym można uruchomić Pythona i przechowywać plik bazy danych.

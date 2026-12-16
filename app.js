@@ -1,5 +1,3 @@
-const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
-const EXTRA_TABLE_FILES = { warhammer: ['data/lustria.json', 'data/lustria-reference.json'] };
 const state = { game: 'warhammer', tables: [], lastResults: [] };
 let gameLoadId = 0;
 const $ = (selector) => document.querySelector(selector);
@@ -8,21 +6,18 @@ const countInput = $('#draw-count');
 const drawButton = $('#draw-button');
 
 async function loadGame(game) {
-  if (!Object.hasOwn(TABLE_FILES, game)) return;
+  if (!['warhammer', 'cthulhu'].includes(game)) return;
   const loadId = ++gameLoadId;
   state.game = game;
   state.lastResults = [];
   renderResults();
   document.querySelectorAll('.game-link').forEach(button => button.classList.toggle('active', button.dataset.game === game));
-  const files = [TABLE_FILES[game], ...(EXTRA_TABLE_FILES[game] ?? [])];
-  const dataSets = await Promise.all(files.map(file => fetch(file).then(response => {
-    if (!response.ok) throw new Error('Nie udało się odczytać pliku z tabelami.');
-    return response.json();
-  })));
-  const gameData = dataSets[0];
+  const response = await fetch('api/tables?game=' + encodeURIComponent(game));
+  if (!response.ok) throw new Error('Nie uda\u0142o si\u0119 odczyta\u0107 tabel z bazy SQLite.');
+  const gameData = await response.json();
   // Ignore a slower request if the user has already selected another game.
   if (loadId !== gameLoadId) return;
-  state.tables = dataSets.flatMap(data => data.tables);
+  state.tables = gameData.tables;
   $('#crumb-game').textContent = gameData.game.toLocaleUpperCase('pl-PL');
   tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
   $('#data-count').textContent = `${state.tables.length} ${tableCountLabel(state.tables.length)}`;
@@ -168,7 +163,7 @@ $('#preview-table-button').addEventListener('click', event => {
   url.searchParams.set('table', String(Number(tableSelect.value)));
   window.location.assign(url.href);
 });
-$('#source-button').addEventListener('click', () => showToast('Dane tabel pochodzą z plików JSON w folderze data/.'));
+$('#source-button').addEventListener('click', () => showToast('Dane tabel s? przechowywane w bazie SQLite.'));
 loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
 
 if ('serviceWorker' in navigator) {
