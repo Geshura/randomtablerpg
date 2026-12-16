@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kosc-i-los-v8';
+const CACHE_NAME = 'kosc-i-los-v9';
 const APP_FILES = [
   './', './index.html', './warhammer4ed.html', './cthulhu7ed.html', './podglad.html', './preview.js', './theme.js', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/brand.svg', './icons/warhammer.svg', './icons/cthulhu.svg',
