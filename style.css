@@ -92,3 +92,21 @@ button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-vi
 .page-content,.preview-content{width:80%;max-width:none;padding-left:0;padding-right:0}
 @media(max-width:850px){.page-content,.preview-content{width:90%}}
 @media(max-width:650px){.page-content,.preview-content{width:auto;margin-left:16px;margin-right:16px;padding-left:0;padding-right:0}}
+
+/* Simple fantasy palette: parchment, forest green and antique brass. */
+:root{color-scheme:light;--bg:#eee8d8;--panel:#faf7ed;--panel2:#f3eedf;--line:#d6ccb4;--muted:#756d5b;--text:#2c3024;--green:#415c36;--green-dark:#354a2d;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace}
+body{background:var(--bg);color:var(--text);background-image:linear-gradient(120deg,#ffffff33,transparent 55%)}
+.sidebar{background:#26382d;border-color:#1d2c22;color:#f5f0e2}
+.brand{color:#f5f0e2}.brand-mark{border-color:#b9a36b;color:#e3d19c}.brand-mark span{color:#a88e52}.brand-copy small{color:#c3c4ad}
+.game-link{color:#e1e3d3;border-color:transparent}.game-link:hover{background:#304637}.game-link.active{background:#3a503a;border-color:#9c8954;color:#fffaf0}.game-name small{color:#c6ccb9}
+.game-icon{border:1px solid #78694a}.warhammer-icon{background:#46382c}.cthulhu-icon{background:#2c4441}
+.topbar{background:#f8f5eb;border-color:#d6ccb4}.breadcrumb,.local-label{color:#756d5b}.breadcrumb b{color:#394832}.icon-button{border-color:#9d927b;color:#3b4e34}.icon-button:hover{background:#eee8d8}
+.page-content,.preview-content{color:var(--text)}.eyebrow{color:#786136}.eyebrow-line{background:#a88e52}h1{color:#293226}h1 em{color:#586e43}
+.picker,.results{background:var(--panel);border-color:#d2c6aa;box-shadow:0 3px 12px #382d170d}.picker h2,.results h2{color:#303b2b}.step-number{background:#f1ecdd;border-color:#d4c6a5;color:#6b572e}.data-badge,.select-label,.count-control>label{color:#62583f}
+.select-row select,.stepper{background:#fffdf6;border-color:#bdb298;color:#2c3024}.select-row select:focus{border-color:#6a8050;box-shadow:0 0 0 3px #718a4b24}.select-row:after{color:#4b613d}.select-die{border-color:#d6ccb4;color:#65552f}.table-description{color:#716a59}
+.picker-controls,.results-heading{border-color:#e4ddcd}.stepper button{background:#f3eedf;color:#3e5635}.stepper input{background:#fffdf6;color:#2c3024;border-color:#ded5c2}.unique-control,.text-button{color:#4d5545}.custom-check{border-color:#79856b}.unique-control input:checked+.custom-check{background:#415c36;border-color:#415c36;color:#fff}.draw-button,.dialog-ok{background:#415c36;border-color:#354a2d;color:#fff8e9}.draw-button:hover,.dialog-ok:hover{background:#354a2d}
+.result-card{background:#fffdf6;border-color:#ded5c2;border-left-color:#8b7541}.result-roll{background:#f0ead9;border-color:#d8caa7;color:#4b6138}.result-title{color:#303b2b}.result-meta,.empty-state span{color:#696655}.empty-state strong{color:#374230}.empty-die{color:#8b7541}.page-footer,.source-button{color:#736b58}.footer-dot,.source-button span{color:#8b7541}
+.preview-top{background:#26382d;border-color:#1d2c22}.preview-top .brand{color:#f5f0e2}.preview-top .brand-copy small{color:#c3c4ad}.preview-game-nav a{background:#304637;border-color:#60704d;color:#fff8e9}.preview-game-nav a:hover{background:#3a503a}
+.preview-back{color:#415c36}.preview-content .table-preview-scroll{background:#faf7ed;border-color:#cfc2a4}.table-preview th{background:#e8e0cd;color:#3c4933}.table-preview th,.table-preview td{border-color:#e2d9c6}.table-preview tbody tr:nth-child(even){background:#f3eedf}.preview-roll{color:#536b3d}.preview-name{color:#303b2b}
+.preview-table-button{color:#415c36}.preview-table-button:hover{color:#263d26}.table-dialog{background:#faf7ed;border-color:#cfc2a4;color:#2c3024}
+@media(max-width:650px){.sidebar{background:#26382d}.game-link.active{background:#3a503a}.preview-top{background:#26382d}.preview-game-nav a{background:#304637}}
