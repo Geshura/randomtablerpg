@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body data-game="warhammer">
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Kość i Los — strona główna">
@@ -26,12 +26,12 @@
       </a>
       <div class="side-label">TWOJE ZESTAWY</div>
       <nav class="game-nav" aria-label="Wybór gry">
-        <button class="game-link active" data-game="warhammer" type="button">
+        <a class="game-link active" data-game="warhammer" href="warhammer4ed.html" aria-current="page">
           <span class="game-icon warhammer-icon"><img src="icons/warhammer.svg" alt="" aria-hidden="true"></span><span class="game-name">Warhammer Fantasy<small>4. edycja · Stary Świat</small></span><span class="nav-dot"></span>
-        </button>
-        <button class="game-link" data-game="cthulhu" type="button">
+        </a>
+        <a class="game-link" data-game="cthulhu" href="cthulhu7ed.html">
           <span class="game-icon cthulhu-icon"><img src="icons/cthulhu.svg" alt="" aria-hidden="true"></span><span class="game-name">Zew Cthulhu<small>7. edycja · lata 20.</small></span><span class="nav-dot"></span>
-        </button>
+        </a>
       </nav>
       <div class="side-divider"></div>
       <div class="side-label">NARZĘDZIA</div>

@@ -67,3 +67,6 @@ button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-vi
   .game-name small{font-size:9px}
   .page-content{padding:28px 16px 24px}
 }
+
+/* The game switcher uses real page links. */
+.game-link{text-decoration:none}

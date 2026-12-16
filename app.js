@@ -165,7 +165,6 @@ function showToast(message) {
   showToast.timeout = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-document.querySelectorAll('.game-link').forEach(button => button.addEventListener('click', () => loadGame(button.dataset.game).catch(() => showToast('Nie udało się wczytać zestawu tabel. Uruchom stronę przez lokalny serwer.'))));
 tableSelect.addEventListener('change', () => { updateTableDescription(); state.lastResults = []; renderResults(); });
 drawButton.addEventListener('click', draw);
 $('#minus-count').addEventListener('click', () => { countInput.value = Math.max(1, Number(countInput.value) - 1); });
@@ -176,7 +175,7 @@ $('#clear-button').addEventListener('click', () => { state.lastResults = []; ren
 $('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
 $('#preview-table-button').addEventListener('click', showTablePreview);
 $('#source-button').addEventListener('click', () => showToast('Dane tabel pochodzą z plików JSON w folderze data/.'));
-loadGame('warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
+loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
