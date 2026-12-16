@@ -16,7 +16,16 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+  const requestUrl = new URL(event.request.url);
+  const cachedResponse = () => caches.match(event.request);
+  if (requestUrl.pathname.startsWith('/api/')) {
+    event.respondWith(fetch(event.request).then(response => {
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
+      return response;
+    }).catch(() => cachedResponse()));
+    return;
+  }
+  event.respondWith(cachedResponse().then(cached => cached || fetch(event.request).then(response => {
     if (response.ok) {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));

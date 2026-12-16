@@ -163,8 +163,8 @@ $('#preview-table-button').addEventListener('click', event => {
   url.searchParams.set('table', String(Number(tableSelect.value)));
   window.location.assign(url.href);
 });
-$('#source-button').addEventListener('click', () => showToast('Dane tabel s? przechowywane w bazie SQLite.'));
-loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
+$('#source-button').addEventListener('click', () => showToast('Dane tabel s\u0105 przechowywane w bazie SQLite.'));
+loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'B\u0141\u0104D WCZYTYWANIA'; $('#table-description').textContent = 'Uruchom aplikacj\u0119 poleceniem python server.py.'; showToast('Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z baz\u0105 SQLite.'); });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
