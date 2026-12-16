@@ -15,7 +15,7 @@ async function renderPreview() {
   const back = document.querySelector('#preview-back');
   back.href = gamePage;
   if (!['warhammer', 'cthulhu'].includes(game) || !Number.isInteger(tableIndex) || tableIndex < 0) throw new Error('invalid table');
-  const response = await fetch('api/tables?game=' + encodeURIComponent(game));
+  const response = await fetch('api/tables.php?game=' + encodeURIComponent(game));
   if (!response.ok) throw new Error('database lookup failed');
   const gameData = await response.json();
   const table = gameData.tables[tableIndex];

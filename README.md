@@ -1,23 +1,29 @@
 # Kość i Los — warsztat tabel RPG
 
-Aplikacja do losowania i przeglądania tabel dla Warhammera Fantasy 4. edycji oraz Zewu Cthulhu 7. edycji. Dane tabel są przechowywane w bazie SQLite: `data/rpg.sqlite3`.
+Aplikacja do losowania i przeglądania tabel dla Warhammera Fantasy 4. edycji oraz Zewu Cthulhu 7. edycji. Interfejs obsługuje lokalną bazę SQLite i produkcyjną bazę MySQL/MariaDB.
+
+## MySQL/MariaDB na hostingu
+
+1. Zmień hasło bazy w panelu hostingu, ponieważ poprzednie zostało ujawnione w czacie.
+2. Zaimportuj plik `database/mysql-install.sql` do utworzonej, pustej bazy przez phpMyAdmin. Skrypt tworzy schemat i wypełnia go aktualnymi tabelami RPG.
+3. Skopiuj `api/config.example.php` do `api/config.local.php` na hostingu i wpisz nowe dane połączenia. Plik `config.local.php` jest wyłączony z Gita.
+4. Wgraj pliki aplikacji na ten sam hosting co baza. Serwer musi obsługiwać PHP z rozszerzeniem PDO MySQL.
+5. Otwórz stronę i sprawdź endpoint `/api/tables.php?game=warhammer`.
+
+Połączenie używa `localhost`, więc PHP musi działać na tym samym hostingu co baza. Nie wpisuj danych logowania w plikach JavaScript ani nie udostępniaj ich w repozytorium.
+
+GitHub Pages nie uruchamia PHP. Wersję produkcyjną należy hostować na Twoim koncie obsługującym PHP i MySQL/MariaDB.
 
 ## Uruchomienie lokalne
 
-Wymagany jest Python 3.10 lub nowszy. Dodatkowe pakiety nie są potrzebne.
+Lokalnie aplikacja może korzystać z `data/rpg.sqlite3`. Wymaga Pythona 3.10 lub nowszego:
 
 ```sh
 python server.py
 ```
 
-Otwórz <http://127.0.0.1:8000>. Serwer udostępnia strony i pobiera dane bezpośrednio z SQLite przez endpoint `/api/tables`. Odpowiedź API jest przesyłana jako JSON, ale pliki JSON ani XML nie służą jako magazyn danych.
+Następnie otwórz <http://127.0.0.1:8000>. Serwer deweloperski odczytuje SQLite; na hostingu `api/tables.php` odczytuje MySQL/MariaDB. Oba endpointy zwracają ten sam format odpowiedzi API.
 
-## Baza danych
+## Struktura danych
 
-Plik `data/rpg.sqlite3` jest jedynym trwałym źródłem tabel. Zawiera tabele `games`, `rpg_tables`, `table_columns`, `entries`, `entry_cells` i `table_notes`. Można go otworzyć dowolnym narzędziem obsługującym SQLite.
-
-Aby dodać lub zmienić tabele, edytuj bazę SQLite. Serwer odczytuje jej zawartość przy każdym ?ądaniu API.
-
-## Hosting
-
-GitHub Pages obsługuje wyłącznie pliki statyczne i nie uruchomi serwera SQLite. Do publikacji aplikacji potrzebny jest hosting, na którym można uruchomić Pythona i przechowywać plik bazy danych.
+W MySQL tabele są przechowywane w relacyjnym schemacie: `games`, `rpg_tables`, `table_columns`, `entries`, `entry_cells` i `table_notes`. Dane importowe są zapisane w `database/mysql-install.sql`; pliki JSON/XML nie są używane jako magazyn tabel.

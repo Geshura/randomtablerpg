@@ -12,7 +12,7 @@ async function loadGame(game) {
   state.lastResults = [];
   renderResults();
   document.querySelectorAll('.game-link').forEach(button => button.classList.toggle('active', button.dataset.game === game));
-  const response = await fetch('api/tables?game=' + encodeURIComponent(game));
+  const response = await fetch('api/tables.php?game=' + encodeURIComponent(game));
   if (!response.ok) throw new Error('Nie uda\u0142o si\u0119 odczyta\u0107 tabel z bazy SQLite.');
   const gameData = await response.json();
   // Ignore a slower request if the user has already selected another game.

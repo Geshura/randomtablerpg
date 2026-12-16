@@ -85,7 +85,7 @@ class AppHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         request = urlsplit(self.path)
-        if request.path == "/api/tables":
+        if request.path in ("/api/tables", "/api/tables.php"):
             slug = parse_qs(request.query).get("game", [""])[0]
             try:
                 data = load_game(slug)
