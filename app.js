@@ -39,6 +39,10 @@ function updateTableDescription() {
   const table = selectedTable();
   if (!table) return;
   $('#table-description').textContent = `${table.description} · ${table.entries.length} wyników`;
+  const isReference = table.type === 'reference';
+  $('.picker-controls').hidden = isReference;
+  drawButton.disabled = isReference;
+  $('.select-die').textContent = isReference ? 'INFO' : 'D100';
   updateCountLimit();
 }
 function updateCountLimit() {
@@ -94,17 +98,21 @@ function rollLabel(entry, table, entryIndex) {
 function showTablePreview() {
   const table = selectedTable();
   if (!table) return;
+  const isReference = table.type === 'reference';
   $('#table-dialog-title').textContent = table.title;
   $('#table-dialog-description').textContent = `${table.description} · ${table.entries.length} wyników`;
-  $('#table-preview-body').innerHTML = table.entries.map((entry, index) =>
-    `<tr><td class="preview-roll">${escapeHtml(rollLabel(entry, table, index))}</td><td class="preview-name">${escapeHtml(entry.name)}</td><td>${escapeHtml(entry.description || '—')}</td></tr>`
-  ).join('');
+  $('#preview-roll-heading').textContent = isReference ? 'Poziom' : 'Rzut';
+  $('#table-preview-body').innerHTML = table.entries.map((entry, index) => {
+    const firstCell = isReference ? entry.rank : rollLabel(entry, table, index);
+    const description = escapeHtml(entry.description || '—').replace(/\n/g, '<br>');
+    return `<tr><td class="preview-roll">${escapeHtml(firstCell)}</td><td class="preview-name">${escapeHtml(entry.name)}</td><td>${description}</td></tr>`;
+  }).join('');
   $('#table-dialog').showModal();
 }
 
 function draw() {
   const table = selectedTable();
-  if (!table?.entries?.length) return;
+  if (!table?.entries?.length || table.type === 'reference') return;
   const unique = $('#unique-draw').checked;
   const count = Math.max(1, Math.min(10, Number(countInput.value) || 1, unique ? table.entries.length : 10));
   countInput.value = count;
