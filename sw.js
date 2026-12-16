@@ -1,7 +1,8 @@
-const CACHE_NAME = 'kosc-i-los-v1';
+const CACHE_NAME = 'kosc-i-los-v2';
 const APP_FILES = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './icons/icon.svg', './data/warhammer.json', './data/cthulhu.json'
+  './icons/icon.svg', './icons/warhammer.svg', './icons/cthulhu.svg',
+  './data/warhammer.json', './data/cthulhu.json'
 ];
 
 self.addEventListener('install', event => {

@@ -66,6 +66,17 @@ function rollLabel(entry, table, entryIndex) {
   return first === last ? String(first).padStart(pad, '0') : `${String(first).padStart(pad, '0')}–${String(last).padStart(pad, '0')}`;
 }
 
+function showTablePreview() {
+  const table = selectedTable();
+  if (!table) return;
+  $('#table-dialog-title').textContent = table.title;
+  $('#table-dialog-description').textContent = `${table.description} · ${table.entries.length} wyników`;
+  $('#table-preview-body').innerHTML = table.entries.map((entry, index) =>
+    `<tr><td class="preview-roll">${escapeHtml(rollLabel(entry, table, index))}</td><td class="preview-name">${escapeHtml(entry.name)}</td><td>${escapeHtml(entry.description || '—')}</td></tr>`
+  ).join('');
+  $('#table-dialog').showModal();
+}
+
 function draw() {
   const table = selectedTable();
   if (!table?.entries?.length) return;
@@ -108,6 +119,7 @@ countInput.addEventListener('change', () => { countInput.value = Math.max(1, Mat
 $('#unique-draw').addEventListener('change', updateCountLimit);
 $('#clear-button').addEventListener('click', () => { state.lastResults = []; renderResults(); });
 $('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
+$('#preview-table-button').addEventListener('click', showTablePreview);
 $('#source-button').addEventListener('click', () => showToast('Dane tabel pochodzą z plików JSON w folderze data/.'));
 loadGame('warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
 

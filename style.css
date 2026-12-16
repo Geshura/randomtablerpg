@@ -29,6 +29,10 @@ button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-vi
 .game-link.active{background:#edf1e6;border-color:#cdd8c0;color:#253126}
 .game-name{font-size:12px}
 .game-name small{font-size:10px}
+.game-icon{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center}
+.game-icon img{display:block;width:25px;height:25px}
+.warhammer-icon{background:#f5e9e3}
+.cthulhu-icon{background:#e5efeb}
 .main-area{max-width:100%}
 .topbar{height:52px}
 .page-content{max-width:760px;padding:42px 24px 32px}
@@ -36,6 +40,23 @@ button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-vi
 .picker,.results{box-shadow:0 3px 12px #29372508}
 .results{margin-top:16px}
 .page-footer{margin-top:24px}
+.preview-table-button{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 0;border:0;background:transparent;color:#456333;font:600 12px var(--sans);cursor:pointer}
+.preview-table-button:hover{text-decoration:underline}
+.preview-table-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.table-dialog{width:min(900px,calc(100% - 28px));max-width:900px;max-height:min(86vh,900px);padding:26px;border:1px solid #d5dbce;border-radius:10px;background:#fffefa;color:#202820;box-shadow:0 20px 70px #17221635}
+.table-dialog form{position:relative}
+.table-dialog h2{margin:12px 40px 5px 0;font:700 28px var(--serif)}
+.table-dialog-description{margin:0 0 16px;color:#596657;font-size:13px}
+.table-preview-scroll{max-height:62vh;overflow:auto;border:1px solid #dce2d7;border-radius:6px}
+.table-preview{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.5}
+.table-preview th{position:sticky;top:0;background:#eef2e8;color:#35452f;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.table-preview th,.table-preview td{padding:10px 12px;border-bottom:1px solid #e4e8df;vertical-align:top}
+.table-preview tbody tr:last-child td{border-bottom:0}
+.table-preview tbody tr:nth-child(even){background:#f8f9f5}
+.preview-roll{width:100px;white-space:nowrap;color:#446330;font:12px var(--mono)}
+.preview-name{width:25%;font-weight:600;color:#263227}
+.table-dialog .dialog-ok{margin-top:16px}
+@media(max-width:650px){.table-dialog{padding:20px 14px}.table-preview{font-size:12px}.table-preview th,.table-preview td{padding:8px}.preview-roll{width:auto}.preview-name{width:auto}}
 @media(max-width:650px){
   .sidebar{padding:12px 16px;display:grid;grid-template-columns:1fr;gap:12px}
   .brand{margin:0}
