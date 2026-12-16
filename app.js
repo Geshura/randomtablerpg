@@ -1,4 +1,5 @@
 const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
+const EXTRA_TABLE_FILES = { warhammer: ['data/lustria.json'] };
 const state = { game: 'warhammer', tables: [], lastResults: [] };
 let gameLoadId = 0;
 const $ = (selector) => document.querySelector(selector);
@@ -13,13 +14,15 @@ async function loadGame(game) {
   state.lastResults = [];
   renderResults();
   document.querySelectorAll('.game-link').forEach(button => button.classList.toggle('active', button.dataset.game === game));
-  const gameData = await fetch(TABLE_FILES[game]).then(response => {
+  const files = [TABLE_FILES[game], ...(EXTRA_TABLE_FILES[game] ?? [])];
+  const dataSets = await Promise.all(files.map(file => fetch(file).then(response => {
     if (!response.ok) throw new Error('Nie udało się odczytać pliku z tabelami.');
     return response.json();
-  });
+  })));
+  const gameData = dataSets[0];
   // Ignore a slower request if the user has already selected another game.
   if (loadId !== gameLoadId) return;
-  state.tables = gameData.tables;
+  state.tables = dataSets.flatMap(data => data.tables);
   $('#crumb-game').textContent = gameData.game.toLocaleUpperCase('pl-PL');
   tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
   $('#data-count').textContent = `${state.tables.length} ${state.tables.length === 1 ? 'TABELA' : 'TABELE'}`;
@@ -46,14 +49,36 @@ function updateCountLimit() {
   if (Number(countInput.value) > Number(countInput.max)) countInput.value = countInput.max;
 }
 
+function rollRange(entry) {
+  const match = String(entry.roll ?? '').match(/^(\d+)(?:\s*[-–—]\s*(\d+))?$/);
+  return match ? [Number(match[1]), Number(match[2] ?? match[1])] : null;
+}
+
+function pickEntry(entries, weighted) {
+  if (!weighted) return entries[Math.floor(Math.random() * entries.length)];
+  const ranges = entries.map(rollRange);
+  const total = ranges.reduce((sum, range) => sum + range[1] - range[0] + 1, 0);
+  let ticket = Math.floor(Math.random() * total);
+  for (let index = 0; index < entries.length; index++) {
+    ticket -= ranges[index][1] - ranges[index][0] + 1;
+    if (ticket < 0) return entries[index];
+  }
+  return entries.at(-1);
+}
+
 function drawEntries(entries, count, unique) {
+  const weighted = entries.every(entry => rollRange(entry));
   if (unique) {
     const pool = [...entries];
     const result = [];
-    for (let i = 0; i < Math.min(count, pool.length); i++) result.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    for (let i = 0; i < Math.min(count, pool.length); i++) {
+      const entry = pickEntry(pool, weighted);
+      result.push(entry);
+      pool.splice(pool.indexOf(entry), 1);
+    }
     return result;
   }
-  return Array.from({ length: count }, () => entries[Math.floor(Math.random() * entries.length)]);
+  return Array.from({ length: count }, () => pickEntry(entries, weighted));
 }
 
 function rollLabel(entry, table, entryIndex) {
