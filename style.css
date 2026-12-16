@@ -139,3 +139,17 @@ html[data-theme="dark"] .preview-back,html[data-theme="dark"] .preview-table-but
 html[data-theme="dark"] .table-preview th{background:#343d30;color:#f0ecdf}html[data-theme="dark"] .table-preview th,html[data-theme="dark"] .table-preview td{border-color:#41483c}html[data-theme="dark"] .table-preview tbody tr:nth-child(even){background:#292f27}html[data-theme="dark"] .preview-roll{color:#c0ce91}html[data-theme="dark"] .preview-name{color:#eee9dc}
 html[data-theme="dark"] .theme-toggle{background:#30372d;border-color:#626c53;color:#f3eddd}html[data-theme="dark"] .theme-toggle:hover{background:#3a4434}
 html[data-theme="dark"] .table-dialog{background:#22271f;border-color:#4b5345;color:#eee9dc}html[data-theme="dark"] .table-dialog-description{color:#bdc1b2}html[data-theme="dark"] .preview-error{background:#292f27;border-color:#5d5547;color:#f0a18c}
+
+.table-preview-scroll.matrix-preview{max-height:calc(100vh - 250px);overflow:auto}
+.matrix-preview .table-preview{min-width:920px;font-size:12px;line-height:1.35}
+.matrix-preview .table-preview th{min-width:92px;padding:10px 7px;text-align:center;white-space:normal}
+.matrix-preview .table-preview th:first-child{min-width:120px}
+.matrix-preview .table-preview th:nth-child(2){min-width:150px}
+.matrix-preview .table-preview td{padding:7px 6px;text-align:center;white-space:nowrap}
+.matrix-preview .table-preview .preview-class{text-align:left;font-weight:600;color:#76643d;white-space:normal}
+.matrix-preview .table-preview .preview-name{text-align:left;white-space:normal}
+.matrix-preview .table-preview .preview-roll{width:auto;font-family:var(--mono);font-size:11px}
+.table-notes{margin:18px 0 0;padding:16px 20px 16px 38px;border:1px solid #d6ccb4;border-radius:6px;background:#faf7ed;color:#635c4b;font-size:12px;line-height:1.65}
+.table-notes li+li{margin-top:8px}
+html[data-theme="dark"] .table-notes{background:#22271f;border-color:#40483a;color:#c5c6b8}
+@media(max-width:650px){.table-preview-scroll.matrix-preview{max-height:70vh}.matrix-preview .table-preview{min-width:900px}.table-notes{padding:13px 15px 13px 32px;font-size:11px}}

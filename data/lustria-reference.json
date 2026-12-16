@@ -122,12 +122,12 @@
       "columns": [
         "Klasa",
         "Profesja",
-        "Ludzie ze Starego ?wiata¹",
+        "Ludzie ze Starego Świata¹",
         "Norsmeni²",
         "Krasnoludy",
-        "Nizio?ki",
+        "Niziołki",
         "Wysokie elfy",
-        "Le?ne elfy"
+        "Leśne elfy"
       ],
       "entries": [
         {
@@ -656,7 +656,7 @@
           "cells": [
             "Przewoźnik",
             "61",
-            "52–53",
+            "52–53⁴",
             "68",
             "69",
             "64",
@@ -669,8 +669,8 @@
           "cells": [
             "Pilotka Rzeczna",
             "62",
-            "54–56",
-            "69",
+            "54–56⁵",
+            "69⁵",
             "70",
             "–",
             "–"
@@ -708,7 +708,7 @@
           "cells": [
             "Żeglarz",
             "67–70",
-            "57–64",
+            "57–64⁶",
             "72–74",
             "74–76",
             "65–69",
@@ -964,7 +964,7 @@
         }
       ],
       "notes": [
-        "¹ Różnice kulturowe między nacjami w Lustrii są mniejsze niż w Starym Świecie. Każdy człowiek, który nie jest Norsmenem, korzysta z kolumny „Ludzie ze Starego Świat”. Wszystkie kultury, które mają opcję lub obowiązek zmiany jednej profesji na inną, zachowują te zasady również w Lustrii (na przykład Złodzieje mogą zostać Pikinierami), zgodnie z zasadami z „Pod bronią”, strona 48.",
+        "¹ Różnice kulturowe między nacjami w Lustrii są mniejsze niż w Starym Świecie. Każdy człowiek, który nie jest Norsmenem, korzysta z kolumny „Ludzie ze Starego Świata”. Wszystkie kultury, które mają opcję lub obowiązek zmiany jednej profesji na inną, zachowują te zasady również w Lustrii (na przykład Złodzieje mogą zostać Pikinierami), zgodnie z zasadami z „Pod bronią”, strona 48.",
         "² Dzięki wytrwałości Skeggi, Norsmenom udało się lepiej zachować kulturę swojej ojczyzny w Lustrii. Zasady tworzenia norsmeńskich Bohaterów można znaleźć w „Morzu Szponów”.",
         "³ Graczom mającym dostęp do „Morza Szponów” zaleca się zastąpienie tej części tabeli Klasą Marynarzy.",
         "⁴ Norsmeńscy Przewoźnicy zawsze powinni być zastępowani profesją Nadbrzeżnego Zbieracza z „Morza Szponów”.",

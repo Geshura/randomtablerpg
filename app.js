@@ -46,10 +46,13 @@ function updateTableDescription() {
   const table = selectedTable();
   if (!table) return;
   const isReference = table.type === 'reference';
-  $('#table-description').textContent = `${table.description} · ${table.entries.length} ${isReference ? 'poziomy' : 'wyników'}`;
-  $('.picker-controls').hidden = isReference;
-  drawButton.disabled = isReference;
-  $('.select-die').textContent = isReference ? 'INFO' : 'D100';
+  const isMatrix = table.type === 'matrix';
+  const readOnly = isReference || isMatrix;
+  const countLabel = isReference ? 'poziomy' : isMatrix ? 'wierszy' : 'wynik\u00f3w';
+  $('#table-description').textContent = table.description + ' ' + String.fromCharCode(183) + ' ' + table.entries.length + ' ' + countLabel;
+  $('.picker-controls').hidden = readOnly;
+  drawButton.disabled = readOnly;
+  $('.select-die').textContent = isReference ? 'INFO' : isMatrix ? 'TABELA' : 'D100';
   updateCountLimit();
 }
 function updateCountLimit() {
@@ -119,7 +122,7 @@ function rollLabel(entry, table, entryIndex) {
 
 function draw() {
   const table = selectedTable();
-  if (!table?.entries?.length || table.type === 'reference') return;
+  if (!table?.entries?.length || table.type === 'reference' || table.type === 'matrix') return;
   const unique = $('#unique-draw').checked;
   const count = Math.max(1, Math.min(10, Number(countInput.value) || 1, unique ? table.entries.length : 10));
   countInput.value = count;

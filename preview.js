@@ -27,13 +27,28 @@ async function renderPreview() {
   const table = tables[tableIndex];
   if (!table) throw new Error('table not found');
   const reference = table.type === 'reference';
-  document.title = table.title + ' ? Podgl?d tabeli';
+  const matrix = table.type === 'matrix';
+  const countLabel = reference ? 'poziomy' : matrix ? 'wierszy' : 'wyników';
+  document.title = table.title + ' \u2014 Podgl\u0105d tabeli';
   document.querySelector('#preview-title').textContent = table.title;
-  document.querySelector('#preview-description').textContent = table.description + ' ? ' + table.entries.length + (reference ? ' poziomy' : ' wynik?w');
+  document.querySelector('#preview-description').textContent = table.description + ' \u00b7 ' + table.entries.length + ' ' + countLabel;
+  const head = document.querySelector('#table-preview-head');
+  const body = document.querySelector('#table-preview-body');
+  const notes = document.querySelector('#table-notes');
+  if (matrix) {
+    head.innerHTML = '<tr>' + table.columns.map(label => '<th scope="col">' + escapeHtml(label) + '</th>').join('') + '</tr>';
+    body.innerHTML = table.entries.map(entry => '<tr>' + [entry.class, ...entry.cells].map((cell, index) => '<td class="' + (index === 0 ? 'preview-class' : index === 1 ? 'preview-name' : 'preview-roll') + '">' + escapeHtml(cell) + '</td>').join('') + '</tr>').join('');
+    notes.hidden = !table.notes?.length;
+    notes.innerHTML = (table.notes || []).map(note => '<li>' + escapeHtml(note) + '</li>').join('');
+    document.querySelector('.table-preview-scroll').classList.add('matrix-preview');
+    return;
+  }
+  document.querySelector('.table-preview-scroll').classList.remove('matrix-preview');
+  notes.hidden = true;
   document.querySelector('#preview-roll-heading').textContent = reference ? 'Poziom' : 'Rzut';
-  document.querySelector('#table-preview-body').innerHTML = table.entries.map((entry, index) => {
+  body.innerHTML = table.entries.map((entry, index) => {
     const roll = reference ? entry.rank : rollLabel(entry, table, index);
-    return '<tr><td class="preview-roll">' + escapeHtml(roll) + '</td><td class="preview-name">' + escapeHtml(entry.name) + '</td><td>' + escapeHtml(entry.description || '?').replace(/\n/g, '<br>') + '</td></tr>';
+    return '<tr><td class="preview-roll">' + escapeHtml(roll) + '</td><td class="preview-name">' + escapeHtml(entry.name) + '</td><td>' + escapeHtml(entry.description || '\u2014').replace(/\n/g, '<br>') + '</td></tr>';
   }).join('');
 }
 renderPreview().catch(() => {
