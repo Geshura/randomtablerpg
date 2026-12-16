@@ -18,6 +18,8 @@ Następnie otworzyć `http://localhost:8000`.
 
 Workflow w `.github/workflows/pages.yml` publikuje stronę automatycznie po każdym pushu do gałęzi `main` lub `master`. Utwórz publiczne repozytorium na GitHubie, wypchnij do niego pliki projektu, a w ustawieniach repozytorium otwórz **Settings → Pages** i jako źródło wybierz **GitHub Actions**. Po zakończeniu workflow adres strony pojawi się w sekcji Pages i przy uruchomieniu workflow. Darmowy plan GitHub udostępnia Pages dla publicznych repozytoriów.
 
+Adres tej aplikacji: <https://geshura.github.io/randomtablerpg/>.
+
 ## Dodawanie tabel
 
 W pliku zestawu gry dodaj obiekt do tablicy `tables`. Każda tabela ma unikalne `id`, nazwę, krótki opis i listę wyników. Pole `roll` jest opcjonalne: przy jego braku aplikacja wyświetli wylosowany numer na podstawie indeksu tabeli.
