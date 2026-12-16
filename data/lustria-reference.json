@@ -113,6 +113,864 @@
           "description": "Umiejętności: Dowodzenie, Wycena\nTalenty: Czytanie/Pisanie, Etykieta (Żołnierze), Inspirujący, Żyłka Handlowa\nWyposażenie: kompania odkrywców, koń wierzchowy z siodłem i uprzężą, laseczka, namiot"
         }
       ]
+    },
+    {
+      "id": "lustria-professions-by-culture",
+      "type": "matrix",
+      "title": "Lustria: klasy i profesje",
+      "description": "Zestawienie klas i profesji wed?ug kultury (Lustria, s. 192?193). Zakresy oznaczaj? wyniki rzutu k100.",
+      "columns": [
+        "Klasa",
+        "Profesja",
+        "Ludzie ze Starego ?wiata¹",
+        "Norsmeni²",
+        "Krasnoludy",
+        "Nizio?ki",
+        "Wysokie elfy",
+        "Le?ne elfy"
+      ],
+      "entries": [
+        {
+          "class": "Uczeni",
+          "name": "Aptekarka",
+          "cells": [
+            "Aptekarka",
+            "01",
+            "–",
+            "01",
+            "01",
+            "01–02",
+            "–"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Inżynier",
+          "cells": [
+            "Inżynier",
+            "02",
+            "–",
+            "02–04",
+            "02",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Tłumaczka",
+          "cells": [
+            "Tłumaczka",
+            "03–04",
+            "01",
+            "05–06",
+            "03–04",
+            "03–05",
+            "01–02"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Mniszka",
+          "cells": [
+            "Mniszka",
+            "05",
+            "02",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Medyczka",
+          "cells": [
+            "Medyczka",
+            "06",
+            "–",
+            "07",
+            "05–06",
+            "06–07",
+            "–"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Kapłan",
+          "cells": [
+            "Kapłan",
+            "07–11",
+            "–",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Uczony",
+          "cells": [
+            "Uczony",
+            "12–13",
+            "03–04",
+            "08–09",
+            "07–08",
+            "08–11",
+            "03"
+          ]
+        },
+        {
+          "class": "Uczeni",
+          "name": "Czarodziej",
+          "cells": [
+            "Czarodziej",
+            "14",
+            "–",
+            "–",
+            "–",
+            "12–15",
+            "04–07"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Agitator",
+          "cells": [
+            "Agitator",
+            "15",
+            "05–06",
+            "10–11",
+            "09–10",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Rzemieślniczka",
+          "cells": [
+            "Rzemieślniczka",
+            "16–17",
+            "07–09",
+            "12–17",
+            "11–15",
+            "16–18",
+            "08–11"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Żebrak",
+          "cells": [
+            "Żebrak",
+            "18–19",
+            "10–11",
+            "18",
+            "16–19",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Śledczy",
+          "cells": [
+            "Śledczy",
+            "20",
+            "–",
+            "19–20",
+            "20–21",
+            "19",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Kupiec",
+          "cells": [
+            "Kupiec",
+            "21–22",
+            "12–13",
+            "21–25",
+            "22–25",
+            "20–24",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Szczurołap",
+          "cells": [
+            "Szczurołap",
+            "23–24",
+            "14",
+            "26",
+            "26–28",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Mieszczka",
+          "cells": [
+            "Mieszczka",
+            "25",
+            "–",
+            "27–28",
+            "29–30",
+            "25–26",
+            "–"
+          ]
+        },
+        {
+          "class": "Mieszczanie",
+          "name": "Strażnik",
+          "cells": [
+            "Strażnik",
+            "26",
+            "–",
+            "29–30",
+            "31–32",
+            "27",
+            "–"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Doradca",
+          "cells": [
+            "Doradca",
+            "27",
+            "15–16",
+            "31–32",
+            "33",
+            "28–29",
+            "12–14"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Artystka",
+          "cells": [
+            "Artystka",
+            "28",
+            "17",
+            "33",
+            "34–35",
+            "30",
+            "15–17"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Zwadźca",
+          "cells": [
+            "Zwadźca",
+            "29",
+            "–",
+            "34",
+            "–",
+            "31",
+            "–"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Poseł",
+          "cells": [
+            "Poseł",
+            "30",
+            "–",
+            "35–36",
+            "36",
+            "32–33",
+            "18–23"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Szlachcic",
+          "cells": [
+            "Szlachcic",
+            "31",
+            "18",
+            "37",
+            "–",
+            "34–36",
+            "24–28"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Służąca",
+          "cells": [
+            "Służąca",
+            "32–34",
+            "19–24",
+            "38",
+            "37–42",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Szpieg",
+          "cells": [
+            "Szpieg",
+            "35",
+            "–",
+            "39",
+            "43",
+            "37–38",
+            "29–31"
+          ]
+        },
+        {
+          "class": "Dworzanie",
+          "name": "Namiestnik",
+          "cells": [
+            "Namiestnik",
+            "36",
+            "–",
+            "40",
+            "44",
+            "39",
+            "–"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Zarządca",
+          "cells": [
+            "Zarządca",
+            "37",
+            "–",
+            "41",
+            "45",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Guślarz",
+          "cells": [
+            "Guślarz",
+            "38",
+            "–",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Zielarka",
+          "cells": [
+            "Zielarka",
+            "39",
+            "25–27",
+            "–",
+            "46–48",
+            "40–41",
+            "32–37"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Łowczyni",
+          "cells": [
+            "Łowczyni",
+            "40–41",
+            "28–31",
+            "42–43",
+            "49–50",
+            "42–44",
+            "38–46"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Górnik",
+          "cells": [
+            "Górnik",
+            "42",
+            "–",
+            "44–48",
+            "51",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Wyrocznia",
+          "cells": [
+            "Wyrocznia",
+            "43",
+            "32",
+            "–",
+            "–",
+            "45–46",
+            "47–51"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Zwiadowca",
+          "cells": [
+            "Zwiadowca",
+            "44",
+            "33–35",
+            "49",
+            "52",
+            "47–52",
+            "52–62"
+          ]
+        },
+        {
+          "class": "Pospólstwo",
+          "name": "Chłopka",
+          "cells": [
+            "Chłopka",
+            "45–48",
+            "36–40",
+            "50–53",
+            "53–56",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Łowczyni Nagród",
+          "cells": [
+            "Łowczyni Nagród",
+            "49",
+            "–",
+            "54–56",
+            "57",
+            "53–54",
+            "63–64"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Kuglarka",
+          "cells": [
+            "Kuglarka",
+            "50–51",
+            "41–42",
+            "57–58",
+            "58–60",
+            "55–57",
+            "65–68"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Biczownik",
+          "cells": [
+            "Biczownik",
+            "52–53",
+            "–",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Posłaniec",
+          "cells": [
+            "Posłaniec",
+            "54",
+            "43",
+            "59–60",
+            "61–62",
+            "58",
+            "69–70"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Domokrążca",
+          "cells": [
+            "Domokrążca",
+            "55",
+            "44",
+            "61",
+            "63",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Mistrz Przetrwania",
+          "cells": [
+            "Mistrz Przetrwania",
+            "56–57",
+            "45–47",
+            "62–65",
+            "64–65",
+            "59–60",
+            "71–74"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Pionier",
+          "cells": [
+            "Pionier",
+            "58–59",
+            "48–51",
+            "66–67",
+            "66–68",
+            "61–63",
+            "75–78"
+          ]
+        },
+        {
+          "class": "Wędrowcy",
+          "name": "Łowca Czarownic",
+          "cells": [
+            "Łowca Czarownic",
+            "60",
+            "–",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Przewoźnik",
+          "cells": [
+            "Przewoźnik",
+            "61",
+            "52–53",
+            "68",
+            "69",
+            "64",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Pilotka Rzeczna",
+          "cells": [
+            "Pilotka Rzeczna",
+            "62",
+            "54–56",
+            "69",
+            "70",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Strażnik Rzeczny",
+          "cells": [
+            "Strażnik Rzeczny",
+            "63–64",
+            "–",
+            "–",
+            "71",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Flisak",
+          "cells": [
+            "Flisak",
+            "65–66",
+            "–",
+            "70–71",
+            "72–73",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Żeglarz",
+          "cells": [
+            "Żeglarz",
+            "67–70",
+            "57–64",
+            "72–74",
+            "74–76",
+            "65–69",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Przemytniczka",
+          "cells": [
+            "Przemytniczka",
+            "71",
+            "–",
+            "75",
+            "77–79",
+            "65–79",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Doker",
+          "cells": [
+            "Doker",
+            "72–73",
+            "–",
+            "76",
+            "80–82",
+            "80",
+            "–"
+          ]
+        },
+        {
+          "class": "Wodniacy³",
+          "name": "Pirat Rzeczny",
+          "cells": [
+            "Pirat Rzeczny",
+            "74",
+            "65–69",
+            "77",
+            "–",
+            "–",
+            "79"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Rajfur",
+          "cells": [
+            "Rajfur",
+            "75–76",
+            "–",
+            "–",
+            "83–84",
+            "81–82",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Szarlatan",
+          "cells": [
+            "Szarlatan",
+            "77",
+            "70",
+            "–",
+            "85",
+            "83–85",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Paser",
+          "cells": [
+            "Paser",
+            "78",
+            "–",
+            "78–80",
+            "86",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Hiena Cmentarna",
+          "cells": [
+            "Hiena Cmentarna",
+            "79–81",
+            "–",
+            "–",
+            "87–89",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Banita",
+          "cells": [
+            "Banita",
+            "82–84",
+            "71–73",
+            "81–82",
+            "90",
+            "86–88",
+            "80–85"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Rekietierka",
+          "cells": [
+            "Rekietierka",
+            "85",
+            "–",
+            "83",
+            "91",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Złodziej",
+          "cells": [
+            "Złodziej",
+            "86–87",
+            "74–77",
+            "84",
+            "92–95",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Łotry",
+          "name": "Czarownica",
+          "cells": [
+            "Czarownica",
+            "88",
+            "78–82",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Kawalerzysta",
+          "cells": [
+            "Kawalerzysta",
+            "89–90",
+            "83–85",
+            "–",
+            "–",
+            "89–91",
+            "86–89"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Ochroniarz",
+          "cells": [
+            "Ochroniarz",
+            "91",
+            "–",
+            "85–86",
+            "96",
+            "92–93",
+            "90–91"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Rycerz",
+          "cells": [
+            "Rycerz",
+            "92",
+            "–",
+            "–",
+            "–",
+            "94",
+            "92–93"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Gladiator",
+          "cells": [
+            "Gladiator",
+            "93–94",
+            "86–89",
+            "87–89",
+            "97",
+            "95–96",
+            "94–95"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Oprych",
+          "cells": [
+            "Oprych",
+            "95",
+            "90–92",
+            "90–92",
+            "–",
+            "97",
+            "–"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Żołnierz",
+          "cells": [
+            "Żołnierz",
+            "96–99",
+            "93–100",
+            "93–95",
+            "98–100",
+            "98–100",
+            "96–100"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Kapłan Bitewny",
+          "cells": [
+            "Kapłan Bitewny",
+            "100",
+            "–",
+            "–",
+            "–",
+            "–",
+            "–"
+          ]
+        },
+        {
+          "class": "Wojownicy",
+          "name": "Zabójca",
+          "cells": [
+            "Zabójca",
+            "–",
+            "–",
+            "96–100",
+            "–",
+            "–",
+            "–"
+          ]
+        }
+      ],
+      "notes": [
+        "¹ Różnice kulturowe między nacjami w Lustrii są mniejsze niż w Starym Świecie. Każdy człowiek, który nie jest Norsmenem, korzysta z kolumny „Ludzie ze Starego Świat”. Wszystkie kultury, które mają opcję lub obowiązek zmiany jednej profesji na inną, zachowują te zasady również w Lustrii (na przykład Złodzieje mogą zostać Pikinierami), zgodnie z zasadami z „Pod bronią”, strona 48.",
+        "² Dzięki wytrwałości Skeggi, Norsmenom udało się lepiej zachować kulturę swojej ojczyzny w Lustrii. Zasady tworzenia norsmeńskich Bohaterów można znaleźć w „Morzu Szponów”.",
+        "³ Graczom mającym dostęp do „Morza Szponów” zaleca się zastąpienie tej części tabeli Klasą Marynarzy.",
+        "⁴ Norsmeńscy Przewoźnicy zawsze powinni być zastępowani profesją Nadbrzeżnego Zbieracza z „Morza Szponów”.",
+        "⁵ Profesja Pilotka Rzeczna powinna być zawsze zastąpiona jej odpowiednikiem z Klasy Marynarzy z „Morza Szponów”.",
+        "⁶ Norsmeńscy Żeglarze powinni być zastąpieni profesją Wilk Morski z „Morza Szponów”."
+      ]
     }
   ]
 }

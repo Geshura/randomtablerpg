@@ -1,7 +1,7 @@
-const CACHE_NAME = 'kosc-i-los-v6';
+const CACHE_NAME = 'kosc-i-los-v8';
 const APP_FILES = [
-  './', './index.html', './warhammer4ed.html', './cthulhu7ed.html', './podglad.html', './preview.js', './style.css', './app.js', './manifest.webmanifest',
-  './icons/icon.svg', './icons/warhammer.svg', './icons/cthulhu.svg',
+  './', './index.html', './warhammer4ed.html', './cthulhu7ed.html', './podglad.html', './preview.js', './theme.js', './style.css', './app.js', './manifest.webmanifest',
+  './icons/icon.svg', './icons/brand.svg', './icons/warhammer.svg', './icons/cthulhu.svg',
   './data/warhammer.json', './data/cthulhu.json', './data/lustria.json', './data/lustria-reference.json'
 ];
 
