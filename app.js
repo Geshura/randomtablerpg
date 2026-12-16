@@ -1,11 +1,14 @@
 const TABLE_FILES = { warhammer: 'data/warhammer.json', cthulhu: 'data/cthulhu.json' };
 const state = { game: 'warhammer', tables: [], lastResults: [] };
+let gameLoadId = 0;
 const $ = (selector) => document.querySelector(selector);
 const tableSelect = $('#table-select');
 const countInput = $('#draw-count');
 const drawButton = $('#draw-button');
 
 async function loadGame(game) {
+  if (!Object.hasOwn(TABLE_FILES, game)) return;
+  const loadId = ++gameLoadId;
   state.game = game;
   state.lastResults = [];
   renderResults();
@@ -14,6 +17,8 @@ async function loadGame(game) {
     if (!response.ok) throw new Error('Nie udało się odczytać pliku z tabelami.');
     return response.json();
   });
+  // Ignore a slower request if the user has already selected another game.
+  if (loadId !== gameLoadId) return;
   state.tables = gameData.tables;
   $('#crumb-game').textContent = gameData.game.toLocaleUpperCase('pl-PL');
   tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
@@ -51,10 +56,14 @@ function drawEntries(entries, count, unique) {
   return Array.from({ length: count }, () => entries[Math.floor(Math.random() * entries.length)]);
 }
 
-function rollLabel(entry, table) {
+function rollLabel(entry, table, entryIndex) {
   if (entry.roll) return entry.roll;
   const min = Number(table.minRoll ?? 1), max = Number(table.maxRoll ?? table.entries.length);
-  return String(Math.floor(Math.random() * (max - min + 1)) + min).padStart(max >= 100 ? 2 : 1, '0');
+  const range = max - min + 1;
+  const first = min + Math.floor(entryIndex * range / table.entries.length);
+  const last = min + Math.floor((entryIndex + 1) * range / table.entries.length) - 1;
+  const pad = max >= 100 ? 2 : 1;
+  return first === last ? String(first).padStart(pad, '0') : `${String(first).padStart(pad, '0')}–${String(last).padStart(pad, '0')}`;
 }
 
 function draw() {
@@ -63,7 +72,7 @@ function draw() {
   const unique = $('#unique-draw').checked;
   const count = Math.max(1, Math.min(10, Number(countInput.value) || 1, unique ? table.entries.length : 10));
   countInput.value = count;
-  state.lastResults = drawEntries(table.entries, count, unique).map(entry => ({ entry, roll: rollLabel(entry, table) }));
+  state.lastResults = drawEntries(table.entries, count, unique).map(entry => ({ entry, roll: rollLabel(entry, table, table.entries.indexOf(entry)) }));
   renderResults();
 }
 
