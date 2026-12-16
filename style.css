@@ -17,3 +17,31 @@ body{background:var(--bg);color:var(--text);font-size:16px}
 button,select,input{font-family:var(--sans)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #90ab6e;outline-offset:2px}
 @media(max-width:850px){.app-shell{grid-template-columns:230px minmax(0,1fr)}.page-content{padding:42px 25px 28px}.topbar{padding:0 25px}.picker-controls{gap:17px}.draw-button{padding:0 15px}}
 @media(max-width:650px){.app-shell{grid-template-columns:minmax(0,1fr)}.sidebar{padding:15px 16px 14px}.brand{margin:0 0 15px 2px}.brand-mark{width:35px;height:35px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:9px}.game-nav{gap:8px}.game-link{padding:9px 8px;gap:8px;border-radius:5px}.game-icon{width:29px;height:29px;font-size:13px}.game-name{font-size:12px;line-height:1.3}.game-name small{font-size:10px}.topbar{height:52px;padding:0 16px}.breadcrumb{font-size:9px;letter-spacing:.6px}.local-label{display:none}.page-content{padding:32px 16px 22px}.intro{margin-bottom:22px}.eyebrow{font-size:10px}h1{font-size:43px;margin:10px 0}.intro-copy{font-size:15px}.picker,.results{padding:18px 16px;border-radius:7px}.picker h2,.results h2{font-size:19px}.picker-heading p,.results-heading p{font-size:12px}.step-number{width:31px;height:31px;font-size:12px}.data-badge{font-size:10px}.table-select-wrap{margin:21px 0 19px}.select-row select{height:50px;font-size:15px}.select-die{height:50px}.table-description{font-size:12px}.picker-controls{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:14px 12px;padding-top:18px}.count-control>label{font-size:10px}.stepper{height:40px}.stepper button{width:34px}.stepper input{width:39px}.unique-control{height:40px;justify-self:start;white-space:normal;font-size:12px;gap:7px}.draw-button{grid-column:1/-1;width:100%;height:49px;justify-content:center;margin:0;font-size:12px}.results{margin-top:17px;min-height:0}.results-heading{align-items:flex-start;padding-bottom:15px}.results-heading>div{gap:10px}.text-button{font-size:12px;padding:6px 0}.empty-state{min-height:145px;text-align:center;padding:12px 5px}.empty-state strong{font-size:14px}.empty-state span{font-size:12px;line-height:1.45}.result-card{grid-template-columns:43px minmax(0,1fr);padding:13px;gap:11px}.result-roll{font-size:11px}.result-title{font-size:16px}.result-meta{font-size:12px}.result-index{display:none}.page-footer{margin-top:25px;align-items:flex-start;gap:12px;font-size:8px;line-height:1.6}.source-button{font-size:8px;white-space:nowrap;padding:0}.toast{width:calc(100% - 32px);text-align:center;bottom:15px}}
+
+/* A simpler, single-column shell keeps the game switcher close to the content. */
+.app-shell{display:block;min-height:100vh}
+.sidebar{position:static;height:auto;min-height:0;padding:16px clamp(18px,4vw,48px);display:flex;flex-direction:row;align-items:center;gap:20px;border-right:0;border-bottom:1px solid #dfe4d8;background:#fffefa}
+.brand{margin:0;flex:none}
+.side-label,.side-divider,.tool-link,.side-note,.sidebar-foot{display:none}
+.game-nav{display:flex;gap:8px;margin-left:auto}
+.game-link{width:auto;padding:7px 10px;border-color:#e1e5dc;border-radius:5px;background:#fffefa;color:#354239}
+.game-link:hover{background:#f2f4ed}
+.game-link.active{background:#edf1e6;border-color:#cdd8c0;color:#253126}
+.game-name{font-size:12px}
+.game-name small{font-size:10px}
+.main-area{max-width:100%}
+.topbar{height:52px}
+.page-content{max-width:760px;padding:42px 24px 32px}
+.intro{margin-bottom:24px}
+.picker,.results{box-shadow:0 3px 12px #29372508}
+.results{margin-top:16px}
+.page-footer{margin-top:24px}
+@media(max-width:650px){
+  .sidebar{padding:12px 16px;display:grid;grid-template-columns:1fr;gap:12px}
+  .brand{margin:0}
+  .game-nav{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .game-link{min-width:0;padding:8px}
+  .game-name{font-size:11px}
+  .game-name small{font-size:9px}
+  .page-content{padding:28px 16px 24px}
+}
