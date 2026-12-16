@@ -117,21 +117,6 @@ function rollLabel(entry, table, entryIndex) {
   return first === last ? String(first).padStart(pad, '0') : `${String(first).padStart(pad, '0')}–${String(last).padStart(pad, '0')}`;
 }
 
-function showTablePreview() {
-  const table = selectedTable();
-  if (!table) return;
-  const isReference = table.type === 'reference';
-  $('#table-dialog-title').textContent = table.title;
-  $('#table-dialog-description').textContent = `${table.description} · ${table.entries.length} ${isReference ? 'poziomy' : 'wyników'}`;
-  $('#preview-roll-heading').textContent = isReference ? 'Poziom' : 'Rzut';
-  $('#table-preview-body').innerHTML = table.entries.map((entry, index) => {
-    const firstCell = isReference ? entry.rank : rollLabel(entry, table, index);
-    const description = escapeHtml(entry.description || '—').replace(/\n/g, '<br>');
-    return `<tr><td class="preview-roll">${escapeHtml(firstCell)}</td><td class="preview-name">${escapeHtml(entry.name)}</td><td>${description}</td></tr>`;
-  }).join('');
-  $('#table-dialog').showModal();
-}
-
 function draw() {
   const table = selectedTable();
   if (!table?.entries?.length || table.type === 'reference') return;
@@ -173,7 +158,13 @@ countInput.addEventListener('change', () => { countInput.value = Math.max(1, Mat
 $('#unique-draw').addEventListener('change', updateCountLimit);
 $('#clear-button').addEventListener('click', () => { state.lastResults = []; renderResults(); });
 $('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
-$('#preview-table-button').addEventListener('click', showTablePreview);
+$('#preview-table-button').addEventListener('click', event => {
+  event.preventDefault();
+  const url = new URL('podglad.html', window.location.href);
+  url.searchParams.set('game', state.game);
+  url.searchParams.set('table', String(Number(tableSelect.value)));
+  window.location.assign(url.href);
+});
 $('#source-button').addEventListener('click', () => showToast('Dane tabel pochodzą z plików JSON w folderze data/.'));
 loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'BŁĄD WCZYTYWANIA'; $('#table-description').textContent = 'Otwórz stronę przez lokalny serwer, np. npx serve.'; showToast('Uruchom aplikację przez lokalny serwer, aby wczytać pliki JSON.'); });
 

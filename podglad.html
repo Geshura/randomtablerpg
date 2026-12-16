@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Pe?ny podgl?d tabeli RPG.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>Podgl?d tabeli ? Ko?? i Los</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="preview-top"><a class="brand" href="index.html" aria-label="Ko?? i Los ? strona g??wna"><span class="brand-mark">K<span>&</span>L</span><span class="brand-copy"><strong>KO?? I LOS</strong><small>WARSZTAT TABEL</small></span></a><nav class="preview-game-nav" aria-label="Wyb?r gry"><a href="warhammer4ed.html"><img src="icons/warhammer.svg" alt=""> Warhammer 4. ed.</a><a href="cthulhu7ed.html"><img src="icons/cthulhu.svg" alt=""> Zew Cthulhu 7. ed.</a></nav></header>
+  <main class="preview-content">
+    <a class="preview-back" id="preview-back" href="index.html">? Wr?? do tabel</a>
+    <section class="preview-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PE?NA TABELA</div><h1 id="preview-title">Wczytywanie tabeli?</h1><p id="preview-description" class="intro-copy"></p></section>
+    <div class="table-preview-scroll"><table class="table-preview"><thead><tr><th id="preview-roll-heading" scope="col">Rzut</th><th scope="col">Wynik</th><th scope="col">Opis</th></tr></thead><tbody id="table-preview-body"></tbody></table></div>
+    <p id="preview-error" class="preview-error" role="status" hidden>Nie uda?o si? odnale?? tej tabeli. Wr?? do zestawu i wybierz tabel? ponownie.</p>
+  </main>
+</body>
+</html>
