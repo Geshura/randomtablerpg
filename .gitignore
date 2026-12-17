@@ -1,6 +1,9 @@
 /.codex-tmp-pypdf
 /__pycache__/
 /dist/
+/.venv/
+/staticfiles/
+/data/django.sqlite3
 *.py[cod]
 
 /api/config.local.php

@@ -20,6 +20,7 @@ async function loadGame(game) {
   tableSelect.innerHTML = state.tables.map((table, index) => `<option value="${index}">${escapeHtml(table.title)}</option>`).join('');
   $('#data-count').textContent = `${state.tables.length} ${tableCountLabel(state.tables.length)}`;
   updateTableDescription();
+  renderSelectedTable();
   updateCountLimit();
 }
 
@@ -45,6 +46,12 @@ function tableCountLabel(count) {
 }
 
 function selectedTable() { return state.tables[Number(tableSelect.value)]; }
+function entryLabel(entry, table) {
+  const isLustriaProfession = /^lustria-[1-6]$/.test(table?.id || '');
+  return isLustriaProfession && entry.description
+    ? `${entry.name} (${entry.description})`
+    : entry.name;
+}
 function updateTableDescription() {
   const table = selectedTable();
   if (!table) return;
@@ -53,10 +60,42 @@ function updateTableDescription() {
   const readOnly = isReference || isMatrix;
   const countLabel = isReference ? 'poziomy' : isMatrix ? 'wierszy' : 'wynik\u00f3w';
   $('#table-description').textContent = table.description + ' ' + String.fromCharCode(183) + ' ' + table.entries.length + ' ' + countLabel;
-  $('.picker-controls').hidden = readOnly;
-  drawButton.disabled = readOnly;
+  $('#draw-controls').hidden = readOnly;
+  $('#draw-unavailable').hidden = !readOnly;
+  drawButton.disabled = false;
   $('.select-die').textContent = isReference ? 'INFO' : isMatrix ? 'TABELA' : 'D100';
+  $('#draw-hint').textContent = readOnly ? 'Wybrana tabela jest materiałem referencyjnym.' : 'Wylosuj wynik z tabeli powyżej.';
   updateCountLimit();
+}
+function renderSelectedTable() {
+  const table = selectedTable();
+  if (!table) return;
+  const matrix = table.type === 'matrix';
+  const reference = table.type === 'reference';
+  $('#selected-table-title').textContent = table.title;
+  $('#selected-table-summary').textContent = `${table.description} · ${table.entries.length} ${matrix ? 'wierszy' : reference ? 'poziomów' : 'wyników'}`;
+  const head = $('#live-table-head');
+  const body = $('#live-table-body');
+  if (matrix) {
+    head.innerHTML = `<tr>${table.columns.map(label => `<th scope="col">${escapeHtml(label)}</th>`).join('')}</tr>`;
+    body.innerHTML = table.entries.map(entry => `<tr>${[entry.class, ...entry.cells].map((cell, index) => `<td class="${index === 0 ? 'table-class' : index === 1 ? 'table-profession' : 'table-roll'}">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('');
+  } else {
+    head.innerHTML = `<tr><th scope="col">${reference ? 'Poziom' : 'Rzut'}</th><th scope="col">${reference ? 'Profesja' : 'Wynik'}</th><th scope="col">Opis</th></tr>`;
+    body.innerHTML = table.entries.map((entry, index) => {
+      const roll = reference ? entry.rank : rollLabel(entry, table, index);
+      const inTitle = /^lustria-[1-6]$/.test(table.id || '') && entry.description;
+      const description = inTitle ? '' : (entry.description || '—');
+      const rolled = state.lastResults.some(result => result.entry === entry);
+      return `<tr${rolled ? ' class="is-rolled"' : ''}><td class="table-roll">${escapeHtml(roll)}</td><td class="table-profession">${escapeHtml(entryLabel(entry, table))}</td><td>${escapeHtml(description).replace(/\n/g, '<br>')}</td></tr>`;
+    }).join('');
+  }
+  const notes = $('#live-table-notes');
+  notes.hidden = !table.notes?.length;
+  notes.innerHTML = (table.notes || []).map(note => `<li>${escapeHtml(note)}</li>`).join('');
+  const previewUrl = new URL('podglad.html', window.location.href);
+  previewUrl.searchParams.set('game', state.game);
+  previewUrl.searchParams.set('table', String(Number(tableSelect.value)));
+  $('#preview-table-button').href = previewUrl.href;
 }
 function updateCountLimit() {
   const table = selectedTable();
@@ -130,22 +169,17 @@ function draw() {
   const count = Math.max(1, Math.min(10, Number(countInput.value) || 1, unique ? table.entries.length : 10));
   countInput.value = count;
   state.lastResults = drawEntries(table.entries, count, unique).map(entry => ({ entry, roll: rollLabel(entry, table, table.entries.indexOf(entry)) }));
+  renderSelectedTable();
   renderResults();
 }
 
 function renderResults() {
-  const list = $('#result-list');
-  list.innerHTML = '';
-  const empty = state.lastResults.length === 0;
-  $('#empty-state').hidden = !empty;
-  $('#clear-button').disabled = empty;
-  $('#results-subtitle').textContent = empty ? 'Tutaj pojawi się Twój los.' : `Wylosowano ${state.lastResults.length} ${state.lastResults.length === 1 ? 'wynik' : 'wyniki'} · ${selectedTable()?.title ?? ''}`;
-  state.lastResults.forEach(({ entry, roll }, index) => {
-    const card = document.createElement('article');
-    card.className = 'result-card';
-    card.innerHTML = `<span class="result-roll">${escapeHtml(roll)}</span><div><div class="result-title">${escapeHtml(entry.name)}</div><div class="result-meta">${escapeHtml(entry.description || selectedTable().title)}</div></div><span class="result-index">#${String(index + 1).padStart(2, '0')}</span>`;
-    list.append(card);
-  });
+  const table = selectedTable();
+  const hasResults = state.lastResults.length > 0;
+  $('#clear-button').disabled = !hasResults;
+  $('#results-subtitle').textContent = hasResults
+    ? `Wylosowany ${state.lastResults.length === 1 ? 'wiersz' : 'wiersze'}: ${state.lastResults.map(({ entry, roll }) => `${roll} — ${entryLabel(entry, table)}`).join(' · ')}`
+    : 'Po rzucie wylosowany wiersz zostanie wyróżniony w tabeli powyżej.';
 }
 
 function showToast(message) {
@@ -156,13 +190,13 @@ function showToast(message) {
   showToast.timeout = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-tableSelect.addEventListener('change', () => { updateTableDescription(); state.lastResults = []; renderResults(); });
+tableSelect.addEventListener('change', () => { state.lastResults = []; updateTableDescription(); renderSelectedTable(); renderResults(); });
 drawButton.addEventListener('click', draw);
 $('#minus-count').addEventListener('click', () => { countInput.value = Math.max(1, Number(countInput.value) - 1); });
 $('#plus-count').addEventListener('click', () => { countInput.value = Math.min(Number(countInput.max), Number(countInput.value) + 1); });
 countInput.addEventListener('change', () => { countInput.value = Math.max(1, Math.min(Number(countInput.max), Number(countInput.value) || 1)); });
 $('#unique-draw').addEventListener('change', updateCountLimit);
-$('#clear-button').addEventListener('click', () => { state.lastResults = []; renderResults(); });
+$('#clear-button').addEventListener('click', () => { state.lastResults = []; renderSelectedTable(); renderResults(); });
 $('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
 $('#preview-table-button').addEventListener('click', event => {
   event.preventDefault();

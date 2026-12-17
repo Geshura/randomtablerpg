@@ -11,6 +11,11 @@ function rollLabel(entry, table, index) {
   const pad = max >= 100 ? 2 : 1;
   return first === last ? String(first).padStart(pad, '0') : String(first).padStart(pad, '0') + '\u2013' + String(last).padStart(pad, '0');
 }
+function entryLabel(entry, table) {
+  return /^lustria-[1-6]$/.test(table?.id || '') && entry.description
+    ? `${entry.name} (${entry.description})`
+    : entry.name;
+}
 async function renderPreview() {
   const back = document.querySelector('#preview-back');
   back.href = gamePage;
@@ -49,7 +54,9 @@ async function renderPreview() {
   document.querySelector('#preview-roll-heading').textContent = reference ? 'Poziom' : 'Rzut';
   body.innerHTML = table.entries.map((entry, index) => {
     const roll = reference ? entry.rank : rollLabel(entry, table, index);
-    return '<tr><td class="preview-roll">' + escapeHtml(roll) + '</td><td class="preview-name">' + escapeHtml(entry.name) + '</td><td>' + escapeHtml(entry.description || '\u2014').replace(/\n/g, '<br>') + '</td></tr>';
+    const categoryInName = /^lustria-[1-6]$/.test(table.id || '') && entry.description;
+    const description = categoryInName ? '' : (entry.description || '\u2014');
+    return '<tr><td class="preview-roll">' + escapeHtml(roll) + '</td><td class="preview-name">' + escapeHtml(entryLabel(entry, table)) + '</td><td>' + escapeHtml(description).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('');
 }
 renderPreview().catch(() => {

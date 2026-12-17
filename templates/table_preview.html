@@ -1,0 +1,29 @@
+<!doctype html>
+{% load static %}
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Pe?ny podgl?d tabeli RPG.">
+  <link rel="manifest" href="{% static 'app/manifest.webmanifest' %}">
+  <link rel="icon" href="{% static 'app/icons/icon.svg' %}" type="image/svg+xml">
+  <title>Podgl?d tabeli ? Ko?? i Los</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'app/workbench.css' %}">
+  <script src="{% static 'app/theme.js' %}" defer></script>
+  <script src="{% static 'app/preview.js' %}" defer></script>
+</head>
+<body class="handbook-page">
+  <header class="preview-top"><a class="brand" href="/" aria-label="Ko?? i Los ? strona g??wna"><span class="brand-mark"><img src="{% static 'app/icons/brand.svg' %}" alt="" aria-hidden="true"></span><span class="brand-copy"><strong>KO?? I LOS</strong><small>WARSZTAT TABEL</small></span></a><nav class="preview-game-nav" aria-label="Wyb?r gry"><a href="/warhammer/"><img src="{% static 'app/icons/warhammer.svg' %}" alt=""> Warhammer 4. ed.</a><a href="/cthulhu/"><img src="{% static 'app/icons/cthulhu.svg' %}" alt=""> Zew Cthulhu 7. ed.</a></nav><button class="theme-toggle preview-theme-toggle" type="button" data-theme-toggle aria-label="W&#322;&#261;cz ciemny motyw"><span class="theme-toggle-icon" aria-hidden="true">&#9789;</span><span class="theme-toggle-label">Ciemny motyw</span></button></header>
+  <main class="preview-content">
+    <a class="preview-back" id="preview-back" href="/">? Wr?? do tabel</a>
+    <section class="preview-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PE?NA TABELA</div><h1 id="preview-title">Wczytywanie tabeli?</h1><p id="preview-description" class="intro-copy"></p></section>
+    <div class="table-preview-scroll"><table class="table-preview"><thead id="table-preview-head"><tr><th id="preview-roll-heading" scope="col">Rzut</th><th scope="col">Wynik</th><th scope="col">Opis</th></tr></thead><tbody id="table-preview-body"></tbody></table></div>
+    <ol id="table-notes" class="table-notes" hidden></ol>
+    <p id="preview-error" class="preview-error" role="status" hidden>Nie uda?o si? odnale?? tej tabeli. Wr?? do zestawu i wybierz tabel? ponownie.</p>
+  </main>
+</body>
+</html>

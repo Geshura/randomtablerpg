@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 
-from server import load_game
+from tables.sqlite_data import load_game
 
 
 ROOT = Path(__file__).resolve().parent
