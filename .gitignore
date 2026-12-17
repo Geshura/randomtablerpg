@@ -1,5 +1,6 @@
 /.codex-tmp-pypdf
 /__pycache__/
+/dist/
 *.py[cod]
 
 /api/config.local.php

@@ -12,9 +12,7 @@ async function loadGame(game) {
   state.lastResults = [];
   renderResults();
   document.querySelectorAll('.game-link').forEach(button => button.classList.toggle('active', button.dataset.game === game));
-  const response = await fetch('api/tables.php?game=' + encodeURIComponent(game));
-  if (!response.ok) throw new Error('Nie uda\u0142o si\u0119 odczyta\u0107 tabel z bazy SQLite.');
-  const gameData = await response.json();
+  const gameData = await fetchGameData(game);
   // Ignore a slower request if the user has already selected another game.
   if (loadId !== gameLoadId) return;
   state.tables = gameData.tables;
@@ -23,6 +21,16 @@ async function loadGame(game) {
   $('#data-count').textContent = `${state.tables.length} ${tableCountLabel(state.tables.length)}`;
   updateTableDescription();
   updateCountLimit();
+}
+
+async function fetchGameData(game) {
+  try {
+    const response = await fetch('api/tables.php?game=' + encodeURIComponent(game));
+    if (response.ok) return await response.json();
+  } catch {}
+  const response = await fetch('data/' + encodeURIComponent(game) + '.json');
+  if (!response.ok) throw new Error('Nie uda\u0142o si\u0119 wczyta\u0107 danych gry.');
+  return response.json();
 }
 
 function escapeHtml(text) {
