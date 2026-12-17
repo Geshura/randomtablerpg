@@ -40,18 +40,20 @@ def table_data(request, game_slug):
     game = load_game(game_slug)
     if game is None:
         return JsonResponse({"error": "Unknown game"}, status=404)
-    return JsonResponse(game, json_dumps_params={"ensure_ascii": False})
+    response = JsonResponse(game, json_dumps_params={"ensure_ascii": False})
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 def table_preview(request):
     game_slug = request.GET.get("game", "warhammer")
     if game_slug not in ("warhammer", "cthulhu"):
         raise Http404("Nie znaleziono gry.")
-    table_index = request.GET.get("table", "0")
-    if not table_index.isdecimal():
+    table_id = request.GET.get("table", "0")
+    if len(table_id) > 120 or not all(char.isascii() and (char.isalnum() or char == "-") for char in table_id):
         raise Http404("Nie znaleziono tabeli.")
     return render(
         request,
         "table_preview.html",
-        {"game_slug": game_slug, "table_index": table_index},
+        {"game_slug": game_slug, "table_id": table_id},
     )

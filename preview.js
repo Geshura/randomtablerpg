@@ -1,7 +1,9 @@
 const params = new URLSearchParams(location.search);
 const game = params.get('game');
 const tableIndex = Number(params.get('table'));
+const printWhenReady = params.get('print') === '1';
 const gamePage = game === 'cthulhu' ? 'cthulhu7ed.html' : 'warhammer4ed.html';
+const printTableWhenReady = () => { if (printWhenReady) setTimeout(() => window.print(), 180); };
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 function rollLabel(entry, table, index) {
   if (entry.roll) return entry.roll;
@@ -47,6 +49,7 @@ async function renderPreview() {
     notes.hidden = !table.notes?.length;
     notes.innerHTML = (table.notes || []).map(note => '<li>' + escapeHtml(note) + '</li>').join('');
     document.querySelector('.table-preview-scroll').classList.add('matrix-preview');
+    printTableWhenReady();
     return;
   }
   document.querySelector('.table-preview-scroll').classList.remove('matrix-preview');
@@ -58,6 +61,7 @@ async function renderPreview() {
     const description = categoryInName ? '' : (entry.description || '\u2014');
     return '<tr><td class="preview-roll">' + escapeHtml(roll) + '</td><td class="preview-name">' + escapeHtml(entryLabel(entry, table)) + '</td><td>' + escapeHtml(description).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('');
+  printTableWhenReady();
 }
 renderPreview().catch(() => {
   document.querySelector('#preview-title').textContent = 'Nie znaleziono tabeli';

@@ -246,6 +246,7 @@ body:not(.handbook-page) .draw-result{display:flex;align-items:center;justify-co
 body:not(.handbook-page) .draw-result p{margin:0;color:#5e624f;font-size:12px;line-height:1.5}
 body:not(.handbook-page) .live-table tbody tr.is-rolled{background:#e5edcf!important;box-shadow:inset 4px 0 #667b43;font-weight:700}
 body:not(.handbook-page) .live-table tbody tr.is-rolled td{border-bottom-color:#b6c395;color:#27372c}
+body:not(.handbook-page) .live-table tbody tr.is-rolled td:first-child{background:#e5edcf!important}
 body:not(.handbook-page) .live-table tbody tr.is-rolled .table-roll{color:#304a35;font-weight:700}
 body:not(.handbook-page) .live-table tbody tr.is-rolled td:first-child::before{content:'▶';margin-right:7px;color:#667b43;font-size:9px}
 body:not(.handbook-page) .page-footer{margin-top:25px}
@@ -266,9 +267,12 @@ html[data-theme="dark"] body:not(.handbook-page) .live-table .table-class,html[d
 html[data-theme="dark"] body:not(.handbook-page) .live-table .table-roll{color:#c0ce91}
 html[data-theme="dark"] body:not(.handbook-page) .draw-button{background:#536a3e;border-color:#81975e}
 html[data-theme="dark"] body:not(.handbook-page) .selected-table-panel .preview-table-button{background:#30372d;border-color:#626c53;color:#f3eddd}
+.preview-table-button,#preview-table-button{display:none!important}
 html[data-theme="dark"] body:not(.handbook-page) .draw-result p{color:#d0d2c5}
 html[data-theme="dark"] body:not(.handbook-page) .live-table tbody tr.is-rolled{background:#3a4931!important;box-shadow:inset 4px 0 #c0ce91}
 html[data-theme="dark"] body:not(.handbook-page) .live-table tbody tr.is-rolled td{border-bottom-color:#65734d;color:#f4f0e2}
+html[data-theme="dark"] body:not(.handbook-page) .live-table tbody tr.is-rolled td:first-child{background:#3a4931!important}
 html[data-theme="dark"] body:not(.handbook-page) .live-table tbody tr.is-rolled .table-roll{color:#d5e5a5}
 html[data-theme="dark"] body:not(.handbook-page) .live-table tbody tr.is-rolled td:first-child::before{color:#c0ce91}
 @media(max-width:650px){body:not(.handbook-page) .draw-result{align-items:flex-start;flex-direction:column;gap:8px}}
+.toolbar-print-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.toolbar-print-button:hover{border-color:var(--green);background:var(--panel2);color:var(--green)}

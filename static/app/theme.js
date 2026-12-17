@@ -1,4 +1,5 @@
-const THEME_KEY = 'kosc-i-los-theme';
+const THEME_KEY = 'randomtablerpg-theme';
+const LEGACY_THEME_KEY = 'kosc-i-los-theme';
 const root = document.documentElement;
 function applyTheme(theme) {
   const dark = theme === 'dark';
@@ -12,7 +13,12 @@ function applyTheme(theme) {
     if (label) label.textContent = dark ? 'Jasny motyw' : 'Ciemny motyw';
   });
 }
-applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+  if (savedTheme && !localStorage.getItem(THEME_KEY)) localStorage.setItem(THEME_KEY, savedTheme);
+} catch {}
+applyTheme(savedTheme === 'dark' || (!savedTheme && root.dataset.theme === 'dark') ? 'dark' : 'light');
 document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch {}

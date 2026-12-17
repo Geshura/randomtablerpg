@@ -90,6 +90,6 @@ try {
     }
     respond(200, ['game' => $game['name'], 'edition' => $game['edition'], 'tables' => $tables]);
 } catch (Throwable $error) {
-    error_log('Kość i Los API error: ' . $error->getMessage());
+    error_log('randomtablerpg API error: ' . $error->getMessage());
     respond(500, ['error' => 'Could not load tables from the database.']);
 }

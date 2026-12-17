@@ -1,4 +1,4 @@
-# Kość i Los — warsztat tabel RPG
+# randomtablerpg — warsztat tabel RPG
 
 Aplikacja do losowania i przeglądania tabel dla Warhammera Fantasy 4. edycji oraz Zewu Cthulhu 7. edycji.
 

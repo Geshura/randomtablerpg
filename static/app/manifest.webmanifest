@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Kość i Los — warsztat tabel RPG",
-  "short_name": "Kość i Los",
+  "name": "randomtablerpg — warsztat tabel RPG",
+  "short_name": "randomtablerpg",
   "description": "Losuj profesje i inspiracje do gier fabularnych.",
   "lang": "pl",
   "start_url": "./",

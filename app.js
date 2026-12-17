@@ -1,6 +1,12 @@
 const state = { game: 'warhammer', tables: [], lastResults: [] };
 let gameLoadId = 0;
 const $ = (selector) => document.querySelector(selector);
+function removeLegacyPreviewLinks() {
+  document.querySelectorAll('.preview-table-button, #preview-table-button, a, button').forEach(element => {
+    if (element.matches('.preview-table-button, #preview-table-button') || /otwórz\s+widok\s+do\s+druku/i.test(element.textContent)) element.remove();
+  });
+}
+removeLegacyPreviewLinks();
 const tableSelect = $('#table-select');
 const countInput = $('#draw-count');
 const drawButton = $('#draw-button');
@@ -92,11 +98,8 @@ function renderSelectedTable() {
   const notes = $('#live-table-notes');
   notes.hidden = !table.notes?.length;
   notes.innerHTML = (table.notes || []).map(note => `<li>${escapeHtml(note)}</li>`).join('');
-  const previewUrl = new URL('podglad.html', window.location.href);
-  previewUrl.searchParams.set('game', state.game);
-  previewUrl.searchParams.set('table', String(Number(tableSelect.value)));
-  $('#preview-table-button').href = previewUrl.href;
 }
+
 function updateCountLimit() {
   const table = selectedTable();
   if (!table) return;
@@ -105,9 +108,16 @@ function updateCountLimit() {
   if (Number(countInput.value) > Number(countInput.max)) countInput.value = countInput.max;
 }
 
+function rollNumber(value) {
+  return String(value).trim() === '00' ? 100 : Number(value);
+}
+
 function rollRange(entry) {
-  const match = String(entry.roll ?? '').match(/^(\d+)(?:\s*[-–—]\s*(\d+))?$/);
-  return match ? [Number(match[1]), Number(match[2] ?? match[1])] : null;
+  const value = String(entry.roll ?? '').trim();
+  const openEnded = value.match(/^(\d+)\s*\+$/);
+  if (openEnded) return [rollNumber(openEnded[1]), Infinity];
+  const match = value.match(/^(\d+)(?:\s*[-\u2013\u2014]\s*(\d+))?$/);
+  return match ? [rollNumber(match[1]), rollNumber(match[2] ?? match[1])] : null;
 }
 
 function rollWeights(entries) {
@@ -198,12 +208,13 @@ countInput.addEventListener('change', () => { countInput.value = Math.max(1, Mat
 $('#unique-draw').addEventListener('change', updateCountLimit);
 $('#clear-button').addEventListener('click', () => { state.lastResults = []; renderSelectedTable(); renderResults(); });
 $('#help-button').addEventListener('click', () => $('#about-dialog').showModal());
-$('#preview-table-button').addEventListener('click', event => {
-  event.preventDefault();
+$('#toolbar-print-button').addEventListener('click', () => {
   const url = new URL('podglad.html', window.location.href);
   url.searchParams.set('game', state.game);
   url.searchParams.set('table', String(Number(tableSelect.value)));
-  window.location.assign(url.href);
+  url.searchParams.set('print', '1');
+  const printWindow = window.open(url.href, '_blank');
+  if (!printWindow) window.location.assign(url.href);
 });
 $('#source-button').addEventListener('click', () => showToast('Dane tabel s\u0105 przechowywane w bazie SQLite.'));
 loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'B\u0141\u0104D WCZYTYWANIA'; $('#table-description').textContent = 'Uruchom aplikacj\u0119 poleceniem python server.py.'; showToast('Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z baz\u0105 SQLite.'); });

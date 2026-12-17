@@ -4,8 +4,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "rpg.sqlite3"
-LUSTRIA_CULTURE_TABLES = {f"lustria-{index}" for index in range(1, 7)}
-LUSTRIA_MATRIX_ID = "lustria-professions-by-culture"
+LUSTRIA_MATRIX_ID = "profesje-lustria"
+WFRP_HIT_LOCATION_ID = "miejsce-trafienia"
+WFRP_HEAD_CRITICAL_ID = "rany-krytyczne-glowy"
+WFRP_ARM_CRITICAL_ID = "rany-krytyczne-rak"
+WFRP_TORSO_CRITICAL_ID = "rany-krytyczne-korpusu"
+WFRP_LEG_CRITICAL_ID = "rany-krytyczne-nog"
+WFRP_MENTAL_CORRUPTION_ID = "zepsucie-psychiczne"
+WFRP_PHYSICAL_CORRUPTION_ID = "zepsucie-fizyczne"
+WFRP_DIVINE_WRATH_ID = "gniew-bogow"
+WFRP_MINOR_MANIFESTATION_ID = "manifestacja-mniejsza"
+WFRP_MAJOR_MANIFESTATION_ID = "manifestacja-wieksza"
 
 
 def load_game(slug):
@@ -70,20 +79,18 @@ def load_game(slug):
                 None,
             )
             if matrix is not None:
-                matrix["title"] = "Profesje - Lustria"
-                first_culture_index = next(
-                    (
-                        index
-                        for index, table in enumerate(result["tables"])
-                        if table["id"] in LUSTRIA_CULTURE_TABLES
-                    ),
-                    len(result["tables"]),
-                )
+                matrix["title"] = "Lustria - Profesje"
                 result["tables"] = [
-                    table
-                    for table in result["tables"]
-                    if table["id"] not in LUSTRIA_CULTURE_TABLES
-                    and table["id"] != LUSTRIA_MATRIX_ID
+                    matrix,
+                    *[table for table in result["tables"] if table["id"] == WFRP_HIT_LOCATION_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_HEAD_CRITICAL_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_ARM_CRITICAL_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_TORSO_CRITICAL_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_LEG_CRITICAL_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_MENTAL_CORRUPTION_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_PHYSICAL_CORRUPTION_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_DIVINE_WRATH_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_MINOR_MANIFESTATION_ID],
+                    *[table for table in result["tables"] if table["id"] == WFRP_MAJOR_MANIFESTATION_ID],
                 ]
-                result["tables"].insert(first_culture_index, matrix)
         return result

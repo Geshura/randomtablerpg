@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Django command-line entry point for Kość i Los."""
+"""Django command-line entry point for randomtablerpg."""
 import os
 import sys
 
