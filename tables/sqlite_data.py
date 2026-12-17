@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "rpg.sqlite3"
+LUSTRIA_CULTURE_TABLES = {f"lustria-{index}" for index in range(1, 7)}
+LUSTRIA_MATRIX_ID = "lustria-professions-by-culture"
 
 
 def load_game(slug):
@@ -61,4 +63,27 @@ def load_game(slug):
                 (table["id"],),
             )]
             result["tables"].append(item)
+
+        if slug == "warhammer":
+            matrix = next(
+                (table for table in result["tables"] if table["id"] == LUSTRIA_MATRIX_ID),
+                None,
+            )
+            if matrix is not None:
+                matrix["title"] = "Profesje - Lustria"
+                first_culture_index = next(
+                    (
+                        index
+                        for index, table in enumerate(result["tables"])
+                        if table["id"] in LUSTRIA_CULTURE_TABLES
+                    ),
+                    len(result["tables"]),
+                )
+                result["tables"] = [
+                    table
+                    for table in result["tables"]
+                    if table["id"] not in LUSTRIA_CULTURE_TABLES
+                    and table["id"] != LUSTRIA_MATRIX_ID
+                ]
+                result["tables"].insert(first_culture_index, matrix)
         return result

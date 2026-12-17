@@ -14,7 +14,7 @@ W repozytorium GitHub włącz Pages przez **Settings → Pages → Build and dep
 
 ## Uruchomienie lokalne (Django)
 
-Lokalna aplikacja u?ywa Django, szablon?w HTML i plik?w statycznych CSS/JavaScript. G??wna baza Django to `data/django.sqlite3` i zawiera dwa modele danych: `Game` oraz `RPGTable`. Kolumny, wiersze i przypisy tabeli s? przechowywane razem w polach JSON modelu `RPGTable`.
+Lokalna aplikacja używa Django, szablonów HTML i plików statycznych CSS/JavaScript. Główna baza Django to `data/django.sqlite3` i zawiera dwa modele danych: `Game` oraz `RPGTable`. Kolumny, wiersze i przypisy tabeli są przechowywane razem w polach JSON modelu `RPGTable`.
 
 ```sh
 .venv\Scripts\python -m pip install -r requirements.txt
@@ -23,9 +23,9 @@ Lokalna aplikacja u?ywa Django, szablon?w HTML i plik?w statycznych CSS/JavaScri
 .venv\Scripts\python manage.py runserver
 ```
 
-Otw?rz <http://localhost:8000>. Mo?esz te? uruchomi? serwer skr?tem `python server.py`. Polecenie importu wype?nia baz? Django danymi z `data/rpg.sqlite3` i zast?puje wcze?niejsz? zawarto?? obu modeli.
+Otwórz <http://localhost:8000>. Możesz też uruchomić serwer skrótem `python server.py`. Polecenie importu wypełnia bazę Django danymi z `data/rpg.sqlite3` i zastępuje wcześniejszą zawartość obu modeli.
 
-`data/rpg.sqlite3` pozostaje ?r?d?em dla statycznego eksportu GitHub Pages i importu do Django. Django nie odpytuje tej bazy podczas obs?ugi strony.
+`data/rpg.sqlite3` pozostaje źródłem dla statycznego eksportu GitHub Pages i importu do Django. Django nie odpytuje tej bazy podczas obsługi strony.
 
 ## Wersja statyczna
 
