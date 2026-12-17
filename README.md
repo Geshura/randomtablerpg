@@ -14,24 +14,18 @@ W repozytorium GitHub włącz Pages przez **Settings → Pages → Build and dep
 
 ## Uruchomienie lokalne (Django)
 
-Lokalna aplikacja używa Django, szablonów HTML i plików statycznych CSS/JavaScript. Django korzysta z istniejącej bazy `data/rpg.sqlite3`.
+Lokalna aplikacja u?ywa Django, szablon?w HTML i plik?w statycznych CSS/JavaScript. G??wna baza Django to `data/django.sqlite3` i zawiera dwa modele danych: `Game` oraz `RPGTable`. Kolumny, wiersze i przypisy tabeli s? przechowywane razem w polach JSON modelu `RPGTable`.
 
 ```sh
-python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py import_rpg_data
 .venv\Scripts\python manage.py runserver
 ```
 
-Otwórz <http://localhost:8000>. Możesz też uruchomić serwer skrótem `python server.py`.
+Otw?rz <http://localhost:8000>. Mo?esz te? uruchomi? serwer skr?tem `python server.py`. Polecenie importu wype?nia baz? Django danymi z `data/rpg.sqlite3` i zast?puje wcze?niejsz? zawarto?? obu modeli.
 
-Panel administracyjny jest dostępny pod <http://localhost:8000/admin/>. Utwórz konto poleceniem:
-
-```sh
-.venv\Scripts\python manage.py createsuperuser
-```
-
-Modele RPG mapują istniejące tabele SQLite bez ich przebudowy; migracje Django dodają tylko własne tabele frameworka.
+`data/rpg.sqlite3` pozostaje ?r?d?em dla statycznego eksportu GitHub Pages i importu do Django. Django nie odpytuje tej bazy podczas obs?ugi strony.
 
 ## Wersja statyczna
 

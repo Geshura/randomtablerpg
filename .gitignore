@@ -4,6 +4,7 @@
 /.venv/
 /staticfiles/
 /data/django.sqlite3
+/db.sqlite3
 *.py[cod]
 
 /api/config.local.php
