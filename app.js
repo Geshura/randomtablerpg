@@ -213,12 +213,8 @@ $('#toolbar-print-button').addEventListener('click', () => {
   url.searchParams.set('game', state.game);
   url.searchParams.set('table', String(Number(tableSelect.value)));
   url.searchParams.set('print', '1');
-  const printWindow = window.open(url.href, '_blank');
-  if (!printWindow) window.location.assign(url.href);
+  window.location.assign(url.href);
 });
 $('#source-button').addEventListener('click', () => showToast('Dane tabel s\u0105 przechowywane w bazie SQLite.'));
 loadGame(document.body.dataset.game || 'warhammer').catch(() => { $('#data-count').textContent = 'B\u0141\u0104D WCZYTYWANIA'; $('#table-description').textContent = 'Uruchom aplikacj\u0119 poleceniem python server.py.'; showToast('Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z baz\u0105 SQLite.'); });
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}

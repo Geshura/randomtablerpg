@@ -4,6 +4,12 @@ from django.shortcuts import render
 from .services import load_game
 
 
+def render_uncached(request, template_name, context):
+    response = render(request, template_name, context)
+    response["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return response
+
+
 def home(request):
     return workbench(request, "warhammer")
 
@@ -29,7 +35,7 @@ def workbench(request, game_slug):
     game = load_game(game_slug)
     if game is None:
         raise Http404("Nie znaleziono zestawu gry.")
-    return render(
+    return render_uncached(
         request,
         "workbench.html",
         {"game_slug": game_slug, "game_name": game["game"]},
@@ -52,7 +58,7 @@ def table_preview(request):
     table_id = request.GET.get("table", "0")
     if len(table_id) > 120 or not all(char.isascii() and (char.isalnum() or char == "-") for char in table_id):
         raise Http404("Nie znaleziono tabeli.")
-    return render(
+    return render_uncached(
         request,
         "table_preview.html",
         {"game_slug": game_slug, "table_id": table_id},

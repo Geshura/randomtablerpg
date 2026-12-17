@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{% static 'app/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'app/workbench.css' %}?v=20261217-23">
   <script src="{% static 'app/theme.js' %}" defer></script>
-  <script src="{% static 'app/workbench.js' %}?v=20261217-24" defer></script>
+  <script src="{% static 'app/workbench.js' %}?v=20261217-26" defer></script>
 </head>
 <body data-game="{{ game_slug }}">
   <div class="app-shell">
@@ -48,7 +48,7 @@
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><div class="breadcrumb">WARSZTAT <span>/</span> <b id="crumb-game">{{ game_name|upper }}</b></div><div class="topbar-right"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Włącz ciemny motyw"><span class="theme-toggle-icon" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label">Ciemny motyw</span></button><button class="toolbar-print-button" id="toolbar-print-button" type="button" aria-label="Drukuj wybraną tabelę" title="Drukuj tabelę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M18 11h.01"/></svg></button></div></header>
+      <header class="topbar"><div class="breadcrumb">WARSZTAT <span>/</span> <b id="crumb-game">{{ game_name|upper }}</b></div><div class="topbar-right"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Włącz ciemny motyw"><span class="theme-toggle-icon" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label">Ciemny motyw</span></button><button class="toolbar-print-button" id="toolbar-print-button" data-preview-url="{% url 'table-preview' %}" type="button" aria-label="Drukuj wybraną tabelę" title="Drukuj tabelę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M18 11h.01"/></svg></button></div></header>
       <div class="page-content">
         <section class="selected-table-panel" aria-labelledby="selected-table-title"><div class="section-heading"><div><span class="section-kicker">TABELA</span><h2 id="selected-table-title">Wczytywanie…</h2><p id="selected-table-summary"></p></div></div><div class="live-table-scroll"><table class="live-table"><thead id="live-table-head"></thead><tbody id="live-table-body"></tbody></table></div><ol class="live-table-notes" id="live-table-notes" hidden></ol></section>
 

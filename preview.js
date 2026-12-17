@@ -67,4 +67,3 @@ renderPreview().catch(() => {
   document.querySelector('#preview-title').textContent = 'Nie znaleziono tabeli';
   document.querySelector('#preview-error').hidden = false;
 });
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

@@ -649,7 +649,7 @@ $('#result-cards').addEventListener('keydown', event => {
 $('#toolbar-print-button').addEventListener('click', () => {
   const table = selectedTable();
   if (!table) return;
-  const url = new URL('/preview/', window.location.href);
+  const url = new URL($('#toolbar-print-button').dataset.previewUrl, window.location.href);
   url.searchParams.set('game', state.game);
   url.searchParams.set('table', table.id || String(Number(tableSelect.value)));
   url.searchParams.set('print', '1');
