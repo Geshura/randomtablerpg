@@ -1,8 +1,8 @@
 const params = new URLSearchParams(location.search);
 const game = params.get('game');
-const tableIndex = Number(params.get('table'));
+const tableId = params.get('table');
 document.querySelector('#print-button')?.addEventListener('click', () => window.print());
-const gamePage = game === 'cthulhu' ? '/cthulhu/' : '/warhammer/';
+const gamePage = game === 'cthulhu' ? '/zewcthulhu7ed/' : '/wfrp4ed/';
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 function rollLabel(entry, table, index) {
   if (entry.roll) return entry.roll;
@@ -20,11 +20,12 @@ function entryLabel(entry, table) {
 async function renderPreview() {
   const back = document.querySelector('#preview-back');
   back.href = gamePage;
-  if (!['warhammer', 'cthulhu'].includes(game) || !Number.isInteger(tableIndex) || tableIndex < 0) throw new Error('invalid table');
+  if (!['warhammer', 'cthulhu'].includes(game) || !tableId) throw new Error('invalid table');
   const response = await fetch('/api/tables/' + encodeURIComponent(game) + '/');
   if (!response.ok) throw new Error('game data unavailable');
   const gameData = await response.json();
-  const table = gameData.tables[tableIndex];
+  const table = gameData.tables.find(candidate => candidate.id === tableId)
+    || (/^\d+$/.test(tableId) ? gameData.tables[Number(tableId)] : null);
   if (!table) throw new Error('table not found');
   const reference = table.type === 'reference';
   const matrix = table.type === 'matrix';

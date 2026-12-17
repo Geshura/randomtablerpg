@@ -8,5 +8,7 @@ urlpatterns = [
     path("", views.home, name="workbench-home"),
     path("api/tables/<slug:game_slug>/", views.table_data, name="table-data"),
     path("preview/", views.table_preview, name="table-preview"),
+    path("wfrp4ed/", views.workbench, {"game_slug": "warhammer"}, name="workbench-wfrp4ed"),
+    path("zewcthulhu7ed/", views.workbench, {"game_slug": "cthulhu"}, name="workbench-zewcthulhu7ed"),
     path("<slug:game_slug>/", views.workbench, name="workbench"),
 ]

@@ -9,9 +9,7 @@
   <script>try{const t=localStorage.getItem('kosc-i-los-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <title>Podgl&#261;d tabeli &mdash; Ko&#347;&#263; i Los</title>
   <link rel="icon" href="{% static 'app/icons/icon.svg' %}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'app/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'app/workbench.css' %}">
   <script src="{% static 'app/theme.js' %}" defer></script>
   <script src="{% static 'app/preview.js' %}" defer></script>
@@ -23,8 +21,8 @@
       <span class="brand-copy"><strong>KO&#346;&#262; I LOS</strong><small>WARSZTAT TABEL</small></span>
     </a>
     <nav class="preview-game-nav" aria-label="Wyb&#243;r gry">
-      <a href="{% url 'workbench' 'warhammer' %}"><img src="{% static 'app/icons/warhammer.svg' %}" alt=""> Warhammer 4. ed.</a>
-      <a href="{% url 'workbench' 'cthulhu' %}"><img src="{% static 'app/icons/cthulhu.svg' %}" alt=""> Zew Cthulhu 7. ed.</a>
+      <a href="{% url 'workbench-wfrp4ed' %}"><img src="{% static 'app/icons/warhammer.svg' %}" alt=""> wfrp4ed</a>
+      <a href="{% url 'workbench-zewcthulhu7ed' %}"><img src="{% static 'app/icons/cthulhu.svg' %}" alt=""> zewcthulhu7ed</a>
     </nav>
     <button class="print-button" id="print-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M18 11h.01"/></svg> Drukuj</button>
     <button class="theme-toggle preview-theme-toggle" type="button" data-theme-toggle aria-label="W&#322;&#261;cz ciemny motyw"><span class="theme-toggle-icon" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-toggle-label">Ciemny motyw</span></button>
